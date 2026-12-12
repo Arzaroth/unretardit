@@ -4,14 +4,7 @@ The next concrete work, in the order it should happen, with the reasoning behind
 it. The long view is in [ROADMAP.md](ROADMAP.md). Effort is S / M / L and
 deliberately pessimistic.
 
-## Now: release 0.2.0
-
-The metric output and the live answer are built and the checks are green. The next
-move is the release, `v0.2.0`, cut through the `release` skill so the CHANGELOG
-gains its dated section, the tag matches the version, and the deploy workflow
-publishes it (S).
-
-## Then: the plain-text answer
+## Now: the plain-text answer
 
 `curl` against a shareable URL should print the answer, not the HTML page. That is
 the terminal half of the joke the URL already makes. It is a content negotiation
