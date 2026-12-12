@@ -35,9 +35,10 @@ are new.
   is the name to buy when the site earns it; changing it means the `site` in
   `astro.config.mjs` and the route in `wrangler.jsonc`, nothing else.
 - **The deploy secret.** Set: `CLOUDFLARE_API_TOKEN` is a repository secret,
-  created from `~/.config/cloudflare/marcdown-sites.token` on 2026-12-12, and the
-  first manual deploy created the `retard.arzaroth.com` route. Rotate the token on
-  the Cloudflare account and re-set the secret when it expires (S).
+  created from `~/.config/cloudflare/marcdown-ci.token` (the no-expiry CI token;
+  the `marcdown-sites.token` variant expires 2026-12-16), and the first manual
+  deploy created the `retard.arzaroth.com` route. Rotate it on the Cloudflare
+  account and re-set the secret when the token is rotated (S).
 - **The social preview.** The icon is uploaded as the Forgejo repository avatar;
   GitHub's social preview has no API, so it is set by hand in the repository
   settings (S).
