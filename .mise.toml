@@ -1,0 +1,23 @@
+[tools]
+node = "22"
+
+[tasks.deps]
+description = "Install the dependencies"
+run = 'cd "{{config_root}}" && npm install'
+
+[tasks.dev]
+description = "Serve the site with live reload on :4321"
+depends = ["deps"]
+run = 'cd "{{config_root}}" && npm run dev'
+
+[tasks.check]
+description = "Types, unit tests, build, and the em dash and release checks"
+depends = ["deps"]
+run = """
+cd "{{config_root}}"
+npm run check
+npm test
+npm run build
+tools/no_em_dash.sh
+node tools/check_release.mjs
+"""
