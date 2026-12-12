@@ -3,30 +3,38 @@ import { resolvePath } from './url';
 
 export const VARY = 'Accept, User-Agent';
 
-const TERMINAL = /^(?:curl|wget|httpie|xh)\/|powershell\//i;
+const TERMINAL = /^(?:curl|wget|httpie|xh)(?:\/|$)|powershell\//i;
 
-function quality(accept: string, type: string): number {
+function quality(accept: string, type: string): number | undefined {
+  const ranges = ['*/*', `${type.slice(0, type.indexOf('/'))}/*`, type];
+  let best: number | undefined;
+  let closest = -1;
   for (const range of accept.split(',')) {
-    const [name, ...parameters] = range.split(';').map((part) => part.trim().toLowerCase());
-    if (name !== type) {
+    const [name = '', ...parameters] = range.split(';').map((part) => part.trim().toLowerCase());
+    const closeness = ranges.indexOf(name);
+    if (closeness <= closest) {
       continue;
     }
     const weight = parameters.find((parameter) => parameter.startsWith('q='));
-    const value = weight === undefined ? 1 : Number(weight.slice(2));
-    return Number.isFinite(value) ? value : 0;
+    const value = weight === undefined ? 1 : Number(weight.slice(2) || 'none');
+    if (!Number.isFinite(value)) {
+      continue;
+    }
+    closest = closeness;
+    best = Math.min(1, Math.max(0, value));
   }
-  return 0;
+  return best;
 }
 
 export function wantsPlain(headers: Headers): boolean {
   const accept = headers.get('accept') ?? '';
   const plain = quality(accept, 'text/plain');
   const html = quality(accept, 'text/html');
-  if (plain !== html) {
-    return plain > html;
-  }
-  if (html > 0) {
+  if (plain === 0) {
     return false;
+  }
+  if ((plain ?? 0) !== (html ?? 0)) {
+    return (plain ?? 0) > (html ?? 0);
   }
   return TERMINAL.test(headers.get('user-agent') ?? '');
 }

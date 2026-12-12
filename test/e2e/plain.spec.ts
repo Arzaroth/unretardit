@@ -25,6 +25,38 @@ test('curl on a refused address gets the sentence, not the page', async ({ reque
   expect(await response.text()).toBe('No such unit here.\n');
 });
 
+test('curl is refused whatever the page refuses, with the same status', async ({ request }) => {
+  const refusals = {
+    '/mass/mi/1': 'That unit does not belong to that property.',
+    '/length/mi/1/kg': 'That is not a metric unit here.',
+    '/length/mi/-1': 'A length is not negative.',
+  };
+  for (const [address, sentence] of Object.entries(refusals)) {
+    const response = await request.get(address, { headers: CURL });
+
+    expect(response.status()).toBe(404);
+    expect(await response.text()).toBe(`${sentence}\n`);
+  }
+});
+
+test('a wget with no version gets the number, and a client that lists text/plain among others gets the page', async ({
+  request,
+}) => {
+  const wget = await request.get('/length/mi/1', { headers: { 'User-Agent': 'Wget' } });
+  expect(await wget.text()).toBe('1609.344\n');
+
+  const library = await request.get('/length/mi/1', {
+    headers: { 'User-Agent': 'axios/1.6.0', Accept: 'application/json, text/plain, */*' },
+  });
+  expect(library.headers()['content-type']).toContain('text/html');
+});
+
+test('curl that refuses text/plain gets the page', async ({ request }) => {
+  const response = await request.get('/length/mi/1', { headers: { ...CURL, Accept: 'text/plain;q=0, */*' } });
+
+  expect(response.headers()['content-type']).toContain('text/html');
+});
+
 test('curl on the form address is sent on to the answer, or told why not', async ({ request }) => {
   const sent = await request.get('/convert?value=1&unit=mi', { headers: CURL });
   expect(sent.url()).toMatch(/\/length\/mi\/1$/);
@@ -50,4 +82,20 @@ test('a browser still gets the page, marked as one of two answers', async ({ pag
   expect(response?.headers()['content-type']).toContain('text/html');
   expect(response?.headers()['vary']).toContain('Accept, User-Agent');
   await expect(page.locator('.answer .to')).toContainText('42.164');
+});
+
+test('every page that has a plain twin says so, the refusals included', async ({ page }) => {
+  const addresses = {
+    '/length/mi/1': 200,
+    '/length/smoot/1': 404,
+    '/length/mi/1/kg': 404,
+    '/convert?value=lots&unit=mi': 400,
+  };
+  for (const [address, status] of Object.entries(addresses)) {
+    const response = await page.goto(address);
+
+    expect(response?.status()).toBe(status);
+    expect(response?.headers()['content-type']).toContain('text/html');
+    expect(response?.headers()['vary']).toContain('Accept, User-Agent');
+  }
 });

@@ -21,18 +21,25 @@ function ask(path: string, userAgent = 'curl/8.5.0', accept = '*/*'): Request {
 
 describe('who gets plain text', () => {
   test('a terminal client that asks for anything', () => {
-    for (const client of ['curl/8.5.0', 'Wget/1.21.4', 'HTTPie/3.2.2', 'xh/0.22.2']) {
+    for (const client of ['curl/8.5.0', 'Wget/1.21.4', 'Wget', 'HTTPie/3.2.2', 'xh/0.22.2']) {
       expect(wantsPlain(headers(client, '*/*'))).toBe(true);
     }
-    expect(wantsPlain(headers('curl/8.5.0'))).toBe(true);
     expect(wantsPlain(headers('Mozilla/5.0 (Windows NT 10.0) WindowsPowerShell/5.1.19041.1'))).toBe(true);
     expect(wantsPlain(headers('Mozilla/5.0 (Windows NT 10.0; Microsoft Windows 10.0.19045; en-GB) PowerShell/7.4.0'))).toBe(
       true,
     );
   });
 
+  test('a terminal client that sends no Accept, or one that names neither', () => {
+    expect(wantsPlain(headers('curl/8.5.0'))).toBe(true);
+    expect(wantsPlain(headers('Wget'))).toBe(true);
+    expect(wantsPlain(headers('HTTPie/3.2.2', 'application/json, */*;q=0.5'))).toBe(true);
+  });
+
   test('not a browser', () => {
     expect(wantsPlain(headers(BROWSER, BROWSER_ACCEPT))).toBe(false);
+    expect(wantsPlain(headers(BROWSER, '*/*'))).toBe(false);
+    expect(wantsPlain(headers(BROWSER))).toBe(false);
   });
 
   test('not a link preview, which asks for anything under its own name', () => {
@@ -41,28 +48,64 @@ describe('who gets plain text', () => {
     expect(wantsPlain(headers())).toBe(false);
   });
 
-  test('a name that only contains a terminal client is not one', () => {
-    expect(wantsPlain(headers('libcurl-agent/1.0', '*/*'))).toBe(false);
-    expect(wantsPlain(headers('pycurl/7.45', '*/*'))).toBe(false);
+  test('not a client that lists text/plain beside anything else', () => {
+    expect(wantsPlain(headers('axios/1.6.0', 'application/json, text/plain, */*'))).toBe(false);
+    expect(wantsPlain(headers(BROWSER, 'text/plain;q=0.1, */*'))).toBe(false);
+    expect(wantsPlain(headers(BROWSER, 'text/*'))).toBe(false);
   });
 
-  test('anyone who asks for text/plain', () => {
+  test('a name that only resembles a terminal client is not one', () => {
+    for (const client of ['pycurl/7.45', 'curlew/2', 'xhr-fetch/1.0', 'wgetter', 'PowerShell']) {
+      expect(wantsPlain(headers(client, '*/*'))).toBe(false);
+    }
+  });
+
+  test('anyone who prefers text/plain', () => {
     expect(wantsPlain(headers(BROWSER, 'text/plain'))).toBe(true);
     expect(wantsPlain(headers(BROWSER, 'TEXT/PLAIN; charset=utf-8'))).toBe(true);
     expect(wantsPlain(headers(BROWSER, 'text/html;q=0.5, text/plain'))).toBe(true);
     expect(wantsPlain(headers(BROWSER, 'text/plain;q=0.9, text/html;q=0.2'))).toBe(true);
+    expect(wantsPlain(headers(BROWSER, 'text/plain, */*;q=0.1'))).toBe(true);
+    expect(wantsPlain(headers(BROWSER, 'text/html;q=0, text/plain'))).toBe(true);
   });
 
-  test('a terminal client that asks for the page gets the page', () => {
+  test('a terminal client that prefers the page gets the page', () => {
     expect(wantsPlain(headers('curl/8.5.0', 'text/html'))).toBe(false);
-    expect(wantsPlain(headers('curl/8.5.0', 'text/html, text/plain'))).toBe(false);
     expect(wantsPlain(headers('curl/8.5.0', 'text/plain;q=0.1, text/html'))).toBe(false);
+    expect(wantsPlain(headers('curl/8.5.0', 'text/html, */*;q=0.8'))).toBe(false);
   });
 
-  test('a refused or unreadable weight counts for nothing', () => {
-    expect(wantsPlain(headers(BROWSER, 'text/plain;q=0'))).toBe(false);
-    expect(wantsPlain(headers(BROWSER, 'text/plain;q=lots'))).toBe(false);
+  test('a terminal client that names both alike gets the number', () => {
+    expect(wantsPlain(headers('curl/8.5.0', 'text/html, text/plain'))).toBe(true);
+    expect(wantsPlain(headers(BROWSER, 'text/html, text/plain'))).toBe(false);
+  });
+
+  test('the closest range decides, whatever the order', () => {
+    expect(wantsPlain(headers(BROWSER, '*/*;q=0.1, text/*;q=0.2, text/plain;q=0.9, text/html;q=0.3'))).toBe(true);
+    expect(wantsPlain(headers(BROWSER, 'text/plain;q=0.9, text/html;q=0.3, text/*;q=0.2, */*;q=1'))).toBe(true);
+    expect(wantsPlain(headers('curl/8.5.0', 'text/plain;q=0.2, text/*'))).toBe(false);
+  });
+
+  test('text/plain refused is never sent, even to a terminal', () => {
+    expect(wantsPlain(headers('curl/8.5.0', 'text/plain;q=0'))).toBe(false);
+    expect(wantsPlain(headers('curl/8.5.0', 'text/plain;q=0, */*'))).toBe(false);
+    expect(wantsPlain(headers('curl/8.5.0', 'text/plain;q=-1'))).toBe(false);
+  });
+
+  test('the page refused leaves it to the name', () => {
     expect(wantsPlain(headers('curl/8.5.0', 'text/html;q=0'))).toBe(true);
+    expect(wantsPlain(headers(BROWSER, 'text/html;q=0'))).toBe(false);
+  });
+
+  test('a weight that cannot be read is as if the range were not there', () => {
+    expect(wantsPlain(headers(BROWSER, 'text/plain;q=lots'))).toBe(false);
+    expect(wantsPlain(headers(BROWSER, 'text/html;q=lots, text/plain'))).toBe(true);
+    expect(wantsPlain(headers('curl/8.5.0', 'text/html;q=lots'))).toBe(true);
+    expect(wantsPlain(headers('curl/8.5.0', 'text/plain;q='))).toBe(true);
+  });
+
+  test('a weight above one counts as one', () => {
+    expect(wantsPlain(headers(BROWSER, 'text/html, text/plain;q=5'))).toBe(false);
   });
 });
 
@@ -106,6 +149,21 @@ describe('the plain answer', () => {
 
     expect(response?.status).toBe(404);
     expect(await response?.text()).toBe('No such unit here.\n');
+  });
+
+  test('every refusal the page makes is made here too', async () => {
+    const refusals: [string[], string][] = [
+      [['mass', 'mi', '1'], 'That unit does not belong to that property.'],
+      [['length', 'mi', '1', 'kg'], 'That is not a metric unit here.'],
+      [['length', 'mi', '-1'], 'A length is not negative.'],
+      [['length', 'mi', 'lots'], 'That is not a number.'],
+    ];
+    for (const [[property, unit, value, output], sentence] of refusals) {
+      const response = plainAnswer(ask('/'), property, unit, value, output);
+
+      expect(response?.status).toBe(404);
+      expect(await response?.text()).toBe(`${sentence}\n`);
+    }
   });
 
   test('missing segments are refused, not answered', async () => {
