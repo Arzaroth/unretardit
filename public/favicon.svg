@@ -1,20 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="unretardit">
   <title>unretardit</title>
-  <rect width="512" height="512" rx="96" fill="#ffffff"/>
-  <g transform="translate(8 -27)">
-    <g transform="translate(44 316) rotate(-20)">
-      <path d="M0 -75 H178 L188 -50 L178 -25 L188 0 L178 25 L188 50 L178 75 H0 Z" fill="#9c9891"/>
-      <g fill="#ffffff">
-        <rect x="36" y="29" width="14" height="46"/>
-        <rect x="100" y="45" width="14" height="30"/>
-        <rect x="164" y="29" width="14" height="46"/>
-      </g>
+  <defs>
+    <clipPath id="plate">
+      <rect width="512" height="512" rx="112"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#plate)">
+    <rect width="512" height="512" fill="#0f1f2c"/>
+    <rect y="132" width="512" height="124" fill="#e7bd52"/>
+    <rect y="256" width="512" height="124" fill="#eef1f3"/>
+    <g fill="none" stroke="#2b1f06" stroke-width="14">
+      <path d="M56 256v-84M456 256v-84"/>
+      <path d="M156 256v-58M356 256v-58"/>
+      <path d="M106 256v-36M206 256v-36M306 256v-36M406 256v-36"/>
     </g>
-    <path d="M264 181 H472 V331 H264 Z" fill="#111111"/>
-    <g fill="#ffffff">
-      <rect x="298" y="181" width="14" height="56"/>
-      <rect x="356" y="181" width="14" height="36"/>
-      <rect x="414" y="181" width="14" height="56"/>
+    <g fill="none" stroke="#121a21" stroke-width="12">
+      <path d="M56 256v84M456 256v84"/>
+      <path d="M96 256v40M136 256v40M176 256v40M216 256v40M296 256v40M336 256v40M376 256v40M416 256v40"/>
     </g>
+    <path d="M246 64h20v338h36l-46 62l-46 -62h36z" fill="#ff5b47"/>
   </g>
 </svg>
