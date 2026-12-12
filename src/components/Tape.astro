@@ -1,0 +1,34 @@
+---
+import { describeScale, drawScale, HEIGHT, WIDTH, type Scale } from '../lib/scale';
+
+interface Props {
+  scale: Scale;
+}
+
+const { scale } = Astro.props;
+---
+<div class="instrument">
+  <svg
+    class="tape entering"
+    viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+    preserveAspectRatio="xMidYMid slice"
+    role="img"
+    aria-label={describeScale(scale)}
+    data-tape
+    data-key={scale.key}
+  >
+    <defs>
+      <linearGradient id="boxwood" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#efc968" />
+        <stop offset="1" stop-color="#e2b545" />
+      </linearGradient>
+      <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#dfe4e8" />
+        <stop offset="0.5" stop-color="#f6f8f9" />
+        <stop offset="1" stop-color="#e4e8eb" />
+      </linearGradient>
+    </defs>
+    <g data-tape-body set:html={drawScale(scale)} />
+  </svg>
+  <span class="hairline" data-hairline hidden={!scale.reading}></span>
+</div>

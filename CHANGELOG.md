@@ -11,6 +11,27 @@ with no dated section here.
 
 ## [Unreleased]
 
+### Added
+
+- Two rules under the form: a boxwood one in the imperial unit lying against a
+  steel one in the metric unit, with a red hairline across both at the value
+  typed. They are drawn on the server, so they are there with JavaScript off, and
+  they slide as you type with it on.
+- The answer is spaced the SI way, in groups of three with no comma. A copied
+  answer is still the plain number.
+- The dead-end pages lay the same rules under their sentence.
+
+### Changed
+
+- The page is redesigned around the hairline: the form above the rules, the
+  answer below, the quick lookup as an upright rule with imperial on the left and
+  metric on the right. Imperial is set in IM Fell Double Pica and metric in Sofia
+  Sans Semi Condensed, both served by the site itself.
+- The metric unit of an answer is picked from a row of links under it instead of
+  a second selector. Each link is the address of that answer, so the choice now
+  works with JavaScript off.
+- The icon is redrawn as the two rules and the hairline.
+
 ## [0.2.0] - 2026-12-12
 
 ### Added

@@ -1,9 +1,10 @@
 ---
+import { groupDigits } from '../lib/format';
 import { lookupRows } from '../lib/lookup';
 
 const rows = lookupRows();
 ---
-<section>
+<section class="everyday">
   <h2 id="lookup">The everyday ones</h2>
   <table class="lookup">
     <thead>
@@ -19,7 +20,7 @@ const rows = lookupRows();
             <th scope="row">
               <a href={row.path}>{row.input} {row.unit.symbol}</a>
             </th>
-            <td>{row.metric} {row.metricSymbol}</td>
+            <td><span class="digits">{groupDigits(row.metric).map((group) => <span>{group}</span>)}</span> {row.metricSymbol}</td>
           </tr>
         ))
       }

@@ -2,7 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Converter from './Converter.astro';
 import LookupList from './LookupList.astro';
+import Tape from './Tape.astro';
 import { ConversionError } from '../lib/convert';
+import { scaleFor } from '../lib/scale';
 import { canonicalPath, resolvePath } from '../lib/url';
 
 interface Props {
@@ -39,15 +41,18 @@ const absolute = new URL(path, Astro.site ?? Astro.url).href;
       description={`The one-way conversion of ${result.input} ${result.unit.name} to ${result.output.name}.`}
       canonical={absolute}
     >
-      <Converter value={result.input} unit={result.unit.id} output={result.output.id} result={result} />
+      <Converter value={result.input} unit={result.unit.id} result={result} />
       <LookupList />
     </Base>
   ) : (
     <Base title="Nothing here">
-      <p class="note">{failure}</p>
-      <p>
-        <a href="/">Back to the converter.</a>
-      </p>
+      <section class="dead-end">
+        <p class="note">{failure}</p>
+        <p>
+          <a href="/">Back to the converter.</a>
+        </p>
+      </section>
+      <Tape scale={scaleFor()} />
     </Base>
   )
 }

@@ -28,8 +28,10 @@ try {
 Astro.response.status = 400;
 ---
 <Base title="Not converted">
-  <p class="note">{failure}</p>
-  <Converter value={raw} unit={unitId} output={outputId} />
+  <section class="dead-end">
+    <p class="note">{failure}</p>
+    <p><a href="/">Start again.</a></p>
+  </section>
+  <Converter value={raw} unit={unitId} />
   <LookupList />
-  <p><a href="/">Start again.</a></p>
 </Base>

@@ -1,4 +1,7 @@
 ---
+import fell from '@fontsource/im-fell-double-pica/files/im-fell-double-pica-latin-400-normal.woff2?url';
+import fellItalic from '@fontsource/im-fell-double-pica/files/im-fell-double-pica-latin-400-italic.woff2?url';
+import sofia from '@fontsource-variable/sofia-sans-semi-condensed/files/sofia-sans-semi-condensed-latin-wght-normal.woff2?url';
 import '../styles/site.css';
 import { siteVersion } from '../lib/version';
 
@@ -15,6 +18,11 @@ const {
 } = Astro.props;
 
 const heading = title === 'unretardit' ? title : `${title} - unretardit`;
+const faces = [
+  `@font-face{font-family:"IM Fell Double Pica";font-style:normal;font-weight:400;font-display:swap;src:url("${fell}") format("woff2")}`,
+  `@font-face{font-family:"IM Fell Double Pica";font-style:italic;font-weight:400;font-display:swap;src:url("${fellItalic}") format("woff2")}`,
+  `@font-face{font-family:"Sofia Sans Semi Condensed";font-style:normal;font-weight:1 1000;font-display:swap;src:url("${sofia}") format("woff2-variations")}`,
+].join('');
 ---
 <!doctype html>
 <html lang="en">
@@ -24,8 +32,8 @@ const heading = title === 'unretardit' ? title : `${title} - unretardit`;
     <title>{heading}</title>
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#e4e8ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1f2c" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="unretardit" />
     <meta property="og:title" content={heading} />
@@ -33,20 +41,25 @@ const heading = title === 'unretardit' ? title : `${title} - unretardit`;
     {canonical && <link rel="canonical" href={canonical} />}
     {canonical && <meta property="og:url" content={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" href={sofia} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={fell} crossorigin />
+    <style is:inline set:html={faces}></style>
   </head>
   <body>
-    <div class="shell">
-      <header class="masthead">
-        <h1 class="wordmark"><a href="/">unretardit</a></h1>
-        <p class="tagline">Imperial units in. Metric out. Not the other way.</p>
-      </header>
-      <main>
-        <slot />
-      </main>
-      <footer>
-        <p>There is no conversion back. That is not an oversight.</p>
-        <p>Version {siteVersion}.</p>
-      </footer>
-    </div>
+    <header class="masthead">
+      <h1 class="wordmark">
+        <a href="/"><img src="/favicon.svg" alt="" width="30" height="30" />unretardit</a>
+      </h1>
+      <p class="tagline">
+        <span class="imperial">Imperial units in.</span> Metric out. Not the other way.
+      </p>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="colophon">
+      <p class="refusal">There is no conversion back. That is not an oversight.</p>
+      <p class="version">Version {siteVersion}.</p>
+    </footer>
   </body>
 </html>

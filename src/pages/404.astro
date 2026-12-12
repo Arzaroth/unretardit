@@ -2,8 +2,13 @@
 export const prerender = true;
 
 import Base from '../layouts/Base.astro';
+import Tape from '../components/Tape.astro';
+import { scaleFor } from '../lib/scale';
 ---
 <Base title="Nothing here">
-  <p class="note">Nothing here.</p>
-  <p><a href="/">Back to the converter.</a></p>
+  <section class="dead-end">
+    <p class="note">Nothing here.</p>
+    <p><a href="/">Back to the converter.</a></p>
+  </section>
+  <Tape scale={scaleFor()} />
 </Base>
