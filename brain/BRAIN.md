@@ -12,7 +12,7 @@ TypeScript module, the answer pages rendered on the server, and the home page
 prerendered as static HTML. Built: the project setup and its checks; the unit
 model, factors and temperature; the page, the form and the quick lookup; the
 metric output and the live answer; the two rules drawn under the form; the
-shareable answer URL; and the browser suite.
+shareable answer URL; the plain answer for terminals; and the browser suite.
 
 ## Topics
 
@@ -38,6 +38,7 @@ shareable answer URL; and the browser suite.
 | What are the two rules under the form, and how are they drawn? | [the rules](features/the-rules.md) |
 | Why two typefaces, and where do the fonts come from? | [converter page](features/converter-page.md#the-look), [decisions](decisions.md#the-look) |
 | How is an answer shared, and how does the output unit travel? | [shareable result](features/shareable-result.md) |
+| What does `curl` get, and how does the site tell a terminal from a browser? | [plain answer](features/plain-answer.md), [decisions](decisions.md#the-plain-answer) |
 | What voice does the copy use? | [converter page](features/converter-page.md#the-voice) |
 | Why the name? | [decisions](decisions.md#the-name) |
 | Why Astro, and why this licence? | [decisions](decisions.md#the-stack), [decisions](decisions.md#the-licence) |

@@ -9,7 +9,8 @@ is `/length/mi/1/km`. The unit ids are short so the address stays typable. A fif
 route, and a metric unit from another property is refused.
 
 The server renders the same route the form and the live script point at, so the link works with
-JavaScript off and with `curl`. The metric units under an answer are links to the same answer in
+JavaScript off. A terminal that asks for the same address gets the number alone, as plain text
+([plain answer](plain-answer.md)). The metric units under an answer are links to the same answer in
 each unit. The live script keeps the address bar in step as you type. The Copy
 link button copies the full address; without JavaScript the link is still on the page.
 

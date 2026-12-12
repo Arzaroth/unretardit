@@ -11,6 +11,14 @@ with no dated section here.
 
 ## [Unreleased]
 
+### Added
+
+- `curl` against an answer's address prints the number and nothing else, as one
+  line of plain text: `curl https://retard.arzaroth.com/length/mi/26.2/km` prints
+  `42.1648128`. Wget, HTTPie, xh and PowerShell get the same, and anything that
+  asks for `text/plain` does too. A browser still gets the page. A refused
+  address prints its sentence.
+
 ### Fixed
 
 - With no unit picked, the rules no longer show the inch against the centimetre

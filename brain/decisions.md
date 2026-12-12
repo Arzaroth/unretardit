@@ -93,12 +93,36 @@ needs no JavaScript once there is an answer; the script only saves the page load
 
 The form posts to the same URL and the server renders the answer, with a small
 script improving it when JavaScript is available. So the conversion works in a
-browser with JavaScript off, in a text browser, and with `curl`, and the shareable
+browser with JavaScript off and in a text browser, `curl` gets the number
+([the plain answer](#the-plain-answer)), and the shareable
 result is a URL with no storage behind it. No framework, no analytics, no fonts
 from elsewhere, no cookie banner: a joke site that asks for nothing. The two
 typefaces it does use are files of its own ([the look](#the-look)).
 
 *Sources*: `CLAUDE.md`, `ROADMAP.md` M2, `brain/features/converter-page.md`.
+
+## The plain answer
+
+`curl` against an answer prints the number and nothing else. The address is already
+the whole question, so the terminal half of it is the whole answer: no page, no
+unit, no grouping, one line that a script can use as it comes. The unit is in the
+address, or it is the SI one.
+
+It is the same route answered two ways, not a second address. An `/api` or a
+`.txt` would be a second thing to share and to keep in step, and the roadmap rules
+out an API other than the shareable URL.
+
+Who gets it is decided by `Accept` first and the client's name second. `Accept`
+alone cannot do it: `curl` sends `*/*`, and so do the link previews of chat
+programs, which need the page for its title. So a request that names `text/html`
+or `text/plain` gets what it names, and one that names neither gets plain text
+only when it comes from a known terminal client. The list of those is short on
+purpose (curl, Wget, HTTPie, xh, PowerShell); anything else can ask for
+`text/plain` by name. A wrong guess towards the page costs a reader one header. A
+wrong guess towards plain text would break a preview or a crawler, so the default
+is the page.
+
+*Sources*: `src/lib/plain.ts`, `brain/features/plain-answer.md`, `ROADMAP.md` M6.
 
 ## The look
 

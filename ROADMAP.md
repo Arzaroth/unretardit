@@ -104,6 +104,14 @@ code. Each milestone ends with something usable.
       choice works with JavaScript off.
 - [x] The answer is spaced in groups of three, as the SI writes numbers.
 
+## M6 - The terminal (done)
+
+- [x] The plain answer: `curl` against a shareable URL prints the number and
+      nothing else, as one line of plain text. A browser still gets the page, and
+      a refused address prints its sentence
+      ([plain answer](brain/features/plain-answer.md),
+      [why](brain/decisions.md#the-plain-answer)).
+
 ## Later
 
 - More properties: energy, force, power, amount of substance, information (the
@@ -111,8 +119,7 @@ code. Each milestone ends with something usable.
 - Fuel economy, as the reciprocal case: miles per gallon to litres per 100 km is
   not a factor but a reciprocal, and that is the part the old site never
   explained.
-- A print stylesheet, and a plain-text answer for terminals (`curl` against the
-  shareable URL).
+- A print stylesheet.
 
 ## Not planned
 

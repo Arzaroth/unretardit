@@ -45,6 +45,9 @@ unit named or figure shown until a unit is picked.
 the metric output when it is not the SI default, so an answer is a link. It is the
 only state the site has, and the only sharing mechanism.
 
+**Plain answer**: the number alone, as one line of plain text, which a terminal
+client such as `curl` gets from an answer's address in place of the page.
+
 **The one-way rule**: the site converts to metric and never back. It is a rule of
 the code as well as of the copy: the unit model exposes no reverse conversion.
 
@@ -61,4 +64,5 @@ no em dash, and never an explanation of its own joke.
 - `brain/architecture/converter.md`, the unit model and its property types
 - `src/lib/convert.ts`, `src/scripts/live.ts`, the live answer
 - `src/lib/url.ts`, the shareable result
+- `src/lib/plain.ts`, the plain answer
 - `src/lib/scale.ts`, the rules and the hairline

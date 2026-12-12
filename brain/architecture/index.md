@@ -6,6 +6,7 @@
 | [converter-page.md](../features/converter-page.md) | The page: the form, the live answer, the answer route, the quick lookup, the look, the voice |
 | [the-rules.md](../features/the-rules.md) | The two rules and the hairline: the graduations, the drawing, the motion |
 | [shareable-result.md](../features/shareable-result.md) | An answer as a URL, including the output unit |
+| [plain-answer.md](../features/plain-answer.md) | The same address answered in plain text: who gets it, and what it prints |
 
 The build is a single Astro package: `src/lib/` holds the conversion as plain
 TypeScript with no Astro import, so it is testable on its own, and `src/pages/`

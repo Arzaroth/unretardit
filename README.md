@@ -10,8 +10,15 @@ _Unretardit_ is the undo: the unit taken off. The name is the joke. The copy nev
 to a person.
 
 Status: live at <https://retard.arzaroth.com>. The converter, the page with its two rules, the
-metric output and the shareable answer URL are built. Next: a plain-text answer for `curl`, then more properties
-([ROADMAP.md](ROADMAP.md)).
+metric output, the shareable answer URL and the plain answer for terminals are built. Next: more
+properties ([ROADMAP.md](ROADMAP.md)).
+
+An answer is a link, and a terminal gets the number alone:
+
+```bash
+$ curl https://retard.arzaroth.com/length/mi/26.2/km
+42.1648128
+```
 
 ## Run it
 
