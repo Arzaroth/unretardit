@@ -11,6 +11,12 @@ with no dated section here.
 
 ## [Unreleased]
 
+### Fixed
+
+- With no unit picked, the rules no longer show the inch against the centimetre
+  as if it had been chosen. They are stamped "imperial" and "metric" and carry
+  marks without figures until a unit is picked.
+
 ## [0.3.0] - 2026-12-12
 
 ### Added

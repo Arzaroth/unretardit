@@ -23,8 +23,9 @@ absolute zero instead. A figure longer than six characters is written with an ex
 
 ## At rest
 
-With no value there is nothing to read, so there is no hairline. The page shows the inch against
-the centimetre until a unit is picked, then that unit against its SI one. A value the model refuses
+With no value there is nothing to read, so there is no hairline. Until a unit is picked the rules
+name none: they are stamped "imperial" and "metric" and carry marks without figures. Then they
+show that unit against its SI one. A value the model refuses
 puts the rules back at rest. The dead-end pages (`404`, a refused path) lay the same rules under the
 sentence.
 

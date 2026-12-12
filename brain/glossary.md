@@ -38,8 +38,8 @@ unit and steel for the metric one, drawn from the unit model for the value typed
 **Hairline**: the red line across both rules at the value. It has one arrowhead,
 at the metric end.
 
-**At rest**: the state of the rules with no value to read: no hairline, and the
-inch against the centimetre until a unit is picked.
+**At rest**: the state of the rules with no value to read: no hairline, and no
+unit named or figure shown until a unit is picked.
 
 **Shareable result**: a URL that carries the property, the unit and the value, plus
 the metric output when it is not the SI default, so an answer is a link. It is the
