@@ -10,3 +10,8 @@ been cut yet. `tools/check_release.mjs` runs in CI and refuses a released versio
 with no dated section here.
 
 ## [Unreleased]
+
+### Added
+
+- The site skeleton, published at <https://retard.arzaroth.com> by the deploy
+  workflow.

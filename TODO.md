@@ -34,11 +34,10 @@ are new.
   Cloudflare zone: it is the joke in one word and it costs nothing. `unretard.it`
   is the name to buy when the site earns it; changing it means the `site` in
   `astro.config.mjs` and the route in `wrangler.jsonc`, nothing else.
-- **The deploy secret.** The deploy workflow is triggered by a release tag or by
-  hand, so nothing publishes on an ordinary push. The GitHub repository still
-  needs `CLOUDFLARE_API_TOKEN` before the first tag: create the token on the
-  Cloudflare account, then `gh secret set CLOUDFLARE_API_TOKEN -R
-  Arzaroth/unretardit` (S).
+- **The deploy secret.** Set: `CLOUDFLARE_API_TOKEN` is a repository secret,
+  created from `~/.config/cloudflare/marcdown-sites.token` on 2026-12-12, and the
+  first manual deploy created the `retard.arzaroth.com` route. Rotate the token on
+  the Cloudflare account and re-set the secret when it expires (S).
 - **The social preview.** The icon is uploaded as the Forgejo repository avatar;
   GitHub's social preview has no API, so it is set by hand in the repository
   settings (S).

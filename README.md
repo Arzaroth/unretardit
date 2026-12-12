@@ -14,9 +14,8 @@ keeping.
 *Unretardit* is the undo: the unit taken off. The name is the joke, so it is not
 renamed, and the copy never applies the word to a person.
 
-Status: the scaffold only. The site prints its version; the converter itself is
-the next milestone. The deploy target is `https://retard.arzaroth.com`, live once
-the first release is tagged.
+Status: live at <https://retard.arzaroth.com>, but only the scaffold so far: the
+page prints its version. The converter is the next milestone (ROADMAP M1 and M2).
 
 ## Run it
 

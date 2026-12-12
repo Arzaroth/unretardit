@@ -87,7 +87,9 @@ name to buy later, and the route in `wrangler.jsonc` and `site` in
 ([TODO.md](../TODO.md)).
 
 The source of truth is Forgejo (`Arzaroth/unretardit`) with GitHub as the mirror,
-CI on GitHub-hosted runners, and the GitHub tool family's repo-local identity.
+CI on GitHub-hosted runners, and the GitHub tool family's repo-local identity. The
+site is live at `https://retard.arzaroth.com` since 2026-12-12, deployed by the
+GitHub workflow from a tag or by hand.
 
 *Sources*: `wrangler.jsonc`, `.github/workflows/deploy.yml`, `astro.config.mjs`,
 [TODO.md](../TODO.md).

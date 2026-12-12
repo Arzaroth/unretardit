@@ -72,11 +72,11 @@ code. Each milestone ends with something usable.
       so an answer is a link rather than a screenshot. No storage, no cookie, no
       session: the query string is the whole state
       ([shareable result](brain/features/shareable-result.md)).
-- [ ] The deploy: the Cloudflare worker and its route are in `wrangler.jsonc`, and
-      the workflow runs the gate then `wrangler deploy` on a `v*` tag or by hand,
-      so nothing publishes on an ordinary push. Left: `CLOUDFLARE_API_TOKEN` in the
-      GitHub repository, the zone's route created on the first deploy, and the move
-      to `unretard.it` when the name is bought
+- [x] The deploy: the Cloudflare worker and its route are in `wrangler.jsonc`,
+      `CLOUDFLARE_API_TOKEN` is a repository secret, and the workflow runs the
+      gate then `wrangler deploy` on a `v*` tag or by hand, so nothing publishes
+      on an ordinary push. Live at `https://retard.arzaroth.com` since
+      2026-12-12; the move to `unretard.it` waits on the purchase
       ([hosting](brain/decisions.md#hosting), [TODO.md](TODO.md)).
 - [x] The avatar: `icon.svg` at the root, the snapped yardstick, uploaded as the
       Forgejo repository avatar. GitHub's social preview has no API, so it is set by
