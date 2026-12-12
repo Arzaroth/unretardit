@@ -26,7 +26,7 @@ the idea carries over, which is not something a licence can hold.
 ## The stack
 
 **Astro with vitest**, single package, TypeScript strict, Node 22.23.4 pinned. It
-is what the sibling sites (portfolio, marcdown.dev) are built with, so the gate,
+is what the sibling sites (portfolio, marcdown.dev) are built with, so the checks,
 the CI shape and the deploy are already known, and the output is plain HTML, which
 is the right output for a page that must work without JavaScript. Astro renders on
 the server through `@astrojs/cloudflare`, with the home page prerendered; the
@@ -70,13 +70,32 @@ would have been the default and would have made 1/3 of a foot look wrong.
 
 *Sources*: `src/lib/format.ts`, `brain/architecture/converter.md#rounding`.
 
+## The metric output
+
+The user picks the output unit, and the list holds metric units only. Each property
+declares its SI unit first, and that unit is the default, so `1 mi` still answers
+`1609.344 m` unless the user asks for something else. The choice is a metric
+multiple (km, cm, mL, kPa and so on), never an imperial unit, and the code refuses
+an output id from another property. This keeps the one-way rule simple: the model
+converts imperial to a metric base and then rescales the base to another metric
+unit, which is a metric-to-metric step and not a reverse conversion.
+
+The answer changes as the value, the input unit or the output unit changes, and the
+same `answer` module runs on the server and in the browser. Two implementations
+would drift; one module cannot. The output selector needs JavaScript to appear,
+while a shared link with a non-default output still renders on the server, so the
+feature degrades instead of disappearing.
+
+*Sources*: `src/lib/units.ts`, `src/lib/convert.ts`, `src/scripts/live.ts`,
+`brain/features/converter-page.md`.
+
 ## The page stays plain HTML, enhanced
 
 The form posts to the same URL and the server renders the answer, with a small
 script improving it when JavaScript is available. So the conversion works in a
-browser with JavaScript off, in a text browser, and with `curl`, and the
-shareable result is a URL with no storage behind it. No framework, no analytics,
-no fonts from elsewhere, no cookie banner: a joke site that asks for nothing.
+browser with JavaScript off, in a text browser, and with `curl`, and the shareable
+result is a URL with no storage behind it. No framework, no analytics, no fonts
+from elsewhere, no cookie banner: a joke site that asks for nothing.
 
 *Sources*: `CLAUDE.md`, `ROADMAP.md` M2, `brain/features/converter-page.md`.
 
@@ -105,8 +124,9 @@ GitHub workflow from a tag or by hand.
 ## Coverage
 
 **98% of lines**, across the project, as the user's rule states, with test
-infrastructure the only exclusion. Astro templates are not instrumented by vitest,
-so they are measured by the browser suite instead; `scripts/coverage.sh` reports
-the lines it can measure, and CI fails below the floor.
+infrastructure the only exclusion. Astro templates and the browser script are not
+instrumented by vitest, so the browser suite measures them instead;
+`scripts/coverage.sh` reports the lines it can measure, and CI fails below the
+floor.
 
 *Sources*: `scripts/coverage.sh`, `vitest.config.ts`, `.github/workflows/ci.yml`.

@@ -2,27 +2,27 @@
 
 The agreed feature backlog, in delivery order, with the decisions taken on each
 item so they are not lost. Vocabulary follows
-[brain/glossary.md](brain/glossary.md); the decisions behind the shape are in
+[brain/glossary.md](brain/glossary.md); the reasons behind the shape are in
 [brain/decisions.md](brain/decisions.md).
 
 Unretardit is the remake of tononretard.com, the one-way converter from imperial
-and US customary units to metric. The original is gone; this is a fresh site with
+and US customary units to metric. The original is gone; this is a new site with
 the same point, written from the published definitions rather than from the old
 code. Each milestone ends with something usable.
 
 ## M0 - Foundation (done)
 
-- [x] Repository: MIT or WTFPL, the docs, the brain, the project skills, the
-      name ([why Unretardit](brain/decisions.md#the-name)).
-- [x] Stack chosen: Astro with vitest, as the sibling sites
-      portfolio and marcdown.dev are built; TypeScript strict, Node 22.23.4
-      pinned, npm, no framework in the page ([stack](brain/decisions.md#the-stack)).
-- [x] The scaffold: the gate in `.mise.toml`, CI on GitHub-hosted runners
-      (the source of truth is Forgejo, GitHub is a mirror), the 98% line
-      coverage floor, shellcheck, the em dash check, the release check,
-      worktree hooks.
-- [x] Hosting decided: Cloudflare, through wrangler with `CLOUDFLARE_API_TOKEN`
-      serving `dist/` as static assets, as marcdown.dev deploys, on the existing
+- [x] The repository: MIT or WTFPL, the docs, the brain, the project skills and the
+      name ([why unretardit](brain/decisions.md#the-name)).
+- [x] The stack: Astro with vitest, as the sibling sites portfolio and marcdown.dev
+      are built; TypeScript strict, Node 22.23.4 pinned, npm, no framework in the
+      page ([stack](brain/decisions.md#the-stack)).
+- [x] The project setup: the checks in `.mise.toml`, CI on GitHub-hosted runners
+      (the source of truth is Forgejo, GitHub is a mirror), the 98% line coverage
+      floor, shellcheck, the em dash check, the release check and the worktree
+      hooks.
+- [x] Hosting: Cloudflare, through wrangler with `CLOUDFLARE_API_TOKEN` serving
+      `dist/` as static assets, as marcdown.dev deploys, on the existing
       `arzaroth.com` zone, at `retard.arzaroth.com`. `unretard.it` is the name to
       buy later ([TODO.md](TODO.md)).
 
@@ -30,23 +30,21 @@ code. Each milestone ends with something usable.
 
 - [x] The unit model: a property (acceleration, area, density, length, mass,
       pressure, temperature, velocity, volume, volume flow), each with its units
-      and a factor to the SI one. Temperature is the only one that needs an
-      increment as well as a factor, since its scales do not start at zero, so
-      it keeps its own conversion function rather than a factor
-      ([converter](brain/architecture/converter.md)).
-- [x] Values from the published definitions: the yard, pound, ounce, gallon,
-      mile, inch and the knots or mph forms taken from NIST SP 811 and the SI
-      brochure, not from a table copied off the old site. Each factor gets a
-      golden test against its exact definition (the inch is 0.0254 m by
-      construction since 1959, so the test asserts exactness rather than a
-      rounded value).
-- [x] Rounding decided: at most twelve significant figures as they come, then six
+      and a factor to the SI one. Temperature needs an increment as well as a
+      factor, since its scales do not start at zero, so it keeps its own conversion
+      function ([converter](brain/architecture/converter.md)).
+- [x] Values from the published definitions: the yard, pound, ounce, gallon, mile,
+      inch and the knots or mph forms taken from NIST SP 811 and the SI brochure,
+      not from a table copied off the old site. Each factor gets a golden test
+      against its exact definition (the inch is 0.0254 m by construction since
+      1959, so the test asserts exactness rather than a rounded value).
+- [x] Rounding: at most twelve significant figures as they come, then six
       significant figures with trailing zeros trimmed, and the exact cases print
       exactly. The number the user typed is never reformatted
       ([rounding](brain/architecture/converter.md#rounding)).
-- [x] The refusal: the core exposes no reverse conversion at all, so the
-      one-way rule is a property of the code, not of the copy. A test asserts
-      that no unit table can be walked backwards.
+- [x] The refusal: the core exposes no reverse conversion at all, so the one-way
+      rule belongs to the code and not only to the copy. A test asserts that no
+      unit table can be walked backwards.
 
 ## M2 - The page (done)
 
@@ -56,37 +54,48 @@ code. Each milestone ends with something usable.
       Monospace, no font fetched from anywhere, and a design that does not look
       like a framework default
       ([converter page](brain/features/converter-page.md)).
-- [x] The copy: the header, the refusal line, the about paragraph, the quick
-      lookup captions, all rewritten in this project's voice rather than
-      transcribed from the Wayback Machine
-      ([voice](CLAUDE.md#voice)).
+- [x] The copy: the header, the refusal line, the about paragraph and the quick
+      lookup captions, all written in this project's voice rather than transcribed
+      from the Wayback Machine ([voice](CLAUDE.md#voice)).
 - [x] The browser suite: the page in a desktop and a phone browser, with and
-      without JavaScript, since the Astro templates are outside the coverage
+      without JavaScript, since the Astro templates sit outside the coverage
       measurement.
 - [x] The quick lookup table: the handful of everyday conversions, rendered from
-      the same unit model as the converter, so the page and the table can never
+      the same unit model as the converter, so the page and the table cannot
       disagree.
 
 ## M3 - Sharing and deployment (done)
 
-- [x] The shareable result: a URL carrying the property, the unit and the value,
-      so an answer is a link rather than a screenshot. No storage, no cookie, no
+- [x] The shareable result: a URL carrying the property, the unit and the value, so
+      an answer is a link rather than a screenshot. No storage, no cookie, no
       session: the URL is the whole state
       ([shareable result](brain/features/shareable-result.md)).
 - [x] The deploy: the Cloudflare worker and its route are in `wrangler.jsonc`,
       `CLOUDFLARE_API_TOKEN` is a repository secret, and the workflow runs the
-      gate then `wrangler deploy` on a `v*` tag or by hand, so nothing publishes
-      on an ordinary push. Live at `https://retard.arzaroth.com` since
-      2026-12-12; the move to `unretard.it` waits on the purchase
+      checks then `wrangler deploy` on a `v*` tag or by hand, so nothing publishes
+      on an ordinary push. Live at `https://retard.arzaroth.com` since 2026-12-12;
+      the move to `unretard.it` waits on the purchase
       ([hosting](brain/decisions.md#hosting), [TODO.md](TODO.md)).
 - [x] The avatar: `icon.svg` at the root, the snapped yardstick, uploaded as the
       Forgejo repository avatar. GitHub's social preview has no API, so it is set by
       hand in the repository settings ([TODO.md](TODO.md)).
 
+## M4 - The metric output (done)
+
+- [x] A second selector picks the metric unit for the answer: m or km, kg or g, L
+      or mL, °C or K, and so on. Only metric units are offered, so the one-way rule
+      holds.
+- [x] The answer follows the value, the input unit and the output unit as you type,
+      with no Convert click. The address bar and the share link stay in step
+      ([converter page](brain/features/converter-page.md)).
+- [x] The output unit joins the shared URL as an optional fourth segment,
+      `/length/mi/1/km`, while the SI default keeps the shorter path
+      ([shareable result](brain/features/shareable-result.md)).
+
 ## Later
 
-- More properties: energy, force, power, amount of substance, information
-  (the byte and its bits), time. Only the ones with a joke worth telling.
+- More properties: energy, force, power, amount of substance, information (the
+  byte and its bits), time. Only the ones with a joke worth telling.
 - Fuel economy, as the reciprocal case: miles per gallon to litres per 100 km is
   not a factor but a reciprocal, and that is the part the old site never
   explained.

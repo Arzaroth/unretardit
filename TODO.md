@@ -4,16 +4,16 @@ The next concrete work, in the order it should happen, with the reasoning behind
 it. The long view is in [ROADMAP.md](ROADMAP.md). Effort is S / M / L and
 deliberately pessimistic.
 
-## Now: the first release
+## Now: release 0.2.0
 
-The converter, the page and the shareable result are built and the gate is green;
-the next move is the first release, `v0.1.0`, cut through the `release` skill so the
-CHANGELOG gains its dated section, the tag matches the version, and the deploy
-workflow publishes it (S).
+The metric output and the live answer are built and the checks are green. The next
+move is the release, `v0.2.0`, cut through the `release` skill so the CHANGELOG
+gains its dated section, the tag matches the version, and the deploy workflow
+publishes it (S).
 
 ## Then: the plain-text answer
 
-`curl` against a shareable URL should print the answer, not the HTML page, which is
+`curl` against a shareable URL should print the answer, not the HTML page. That is
 the terminal half of the joke the URL already makes. It is a content negotiation
 branch on the answer route, not a second implementation (M).
 

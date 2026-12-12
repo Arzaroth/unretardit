@@ -20,6 +20,10 @@ with no dated section here.
 - The output unit is part of the shared URL as an optional fourth segment, such as
   `/length/mi/1/km`. The SI unit keeps the shorter path.
 
+### Changed
+
+- The page copy and the project docs are rewritten in plain language.
+
 ## [0.1.0] - 2026-12-12
 
 ### Added
