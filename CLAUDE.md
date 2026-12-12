@@ -1,7 +1,7 @@
 # unretardit
 
-A one-way converter from imperial and US customary units to metric, as a static
-Astro site. Start with `brain/BRAIN.md` to find how anything works; `ROADMAP.md`
+A one-way converter from imperial and US customary units to metric, rendered on the
+server with Astro. Start with `brain/BRAIN.md` to find how anything works; `ROADMAP.md`
 is the agreed backlog, `TODO.md` the small work and open decisions.
 
 ## The brain

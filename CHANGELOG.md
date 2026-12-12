@@ -11,6 +11,8 @@ with no dated section here.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-12
+
 ### Added
 
 - The converter: ten properties and their imperial and US customary units, converted
@@ -23,3 +25,6 @@ with no dated section here.
   JavaScript, run in CI.
 - The site skeleton, published at <https://retard.arzaroth.com> by the deploy
   workflow.
+
+[Unreleased]: https://github.com/Arzaroth/unretardit/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Arzaroth/unretardit/releases/tag/v0.1.0
