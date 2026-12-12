@@ -22,6 +22,7 @@ const FIGURE_ROOM = 22;
 const LONGEST_LABEL = 6;
 const ABSOLUTE_ZERO = -273.15;
 const REST_VALUE = 3;
+const UNNAMED_START = -0.6;
 const FIGURE_GAP = 9;
 const STAMP_GAP = 26;
 const IMPERIAL_TICKS = [78, 40, 30, 22, 14] as const;
@@ -149,7 +150,18 @@ function atRest(unitId: string): Scale {
     return build(picked, defaultMetricOf(picked.property), REST_VALUE, false);
   }
   const unnamed = build(unitById('in')!, metricById('length', 'cm')!, REST_VALUE, false);
-  return { ...unnamed, key: 'unnamed', named: false };
+  const shift = UNNAMED_START - unnamed.start;
+  const moved = (ticks: readonly Tick[]): Tick[] =>
+    ticks.map((tick) => ({ ...tick, at: tick.at + shift })).filter((tick) => tick.at <= REACH);
+  return {
+    ...unnamed,
+    key: 'unnamed',
+    named: false,
+    value: unnamed.value - shift * unnamed.step,
+    start: UNNAMED_START,
+    imperial: moved(unnamed.imperial),
+    metric: moved(unnamed.metric),
+  };
 }
 
 export function scaleFor(result?: Answer, unitId = ''): Scale {

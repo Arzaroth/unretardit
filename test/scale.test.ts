@@ -135,6 +135,26 @@ describe('the scale at rest', () => {
     expect(markup).toContain('class="tick rank-0"');
   });
 
+  test('with nothing picked the rules begin near the middle, where a phone still shows the stamps', () => {
+    const scale = scaleFor();
+    const phone = (320 / 150) * HEIGHT;
+    const [, edge] = /<text class="stamp" x="([\d.]+)"/.exec(drawScale(scale)) ?? [];
+
+    expect(scale.key).toBe('unnamed');
+    expect(scale.start).toBeGreaterThan(-1);
+    expect(scale.start).toBeLessThan(0);
+    expect(Number(edge)).toBeGreaterThan(WIDTH / 2 - phone / 2 + 100);
+    expect(Number(edge)).toBeLessThan(WIDTH / 2);
+    expect(Math.min(...scale.imperial.map((tick) => tick.at))).toBeCloseTo(scale.start);
+    expect(Math.max(...scale.imperial.map((tick) => tick.at))).toBeLessThanOrEqual(REACH);
+    expect(Math.max(...scale.metric.map((tick) => tick.at))).toBeLessThanOrEqual(REACH);
+    expect(scale.imperial.some((tick) => tick.at > REACH - 0.1)).toBe(true);
+  });
+
+  test('an unknown unit is the rules with nothing picked', () => {
+    expect(scaleFor(undefined, 'smoot').key).toBe('unnamed');
+  });
+
   test('the inch picked is not the rules with nothing picked', () => {
     const picked = scaleFor(undefined, 'in');
 
@@ -154,9 +174,11 @@ describe('the scale at rest', () => {
 
   test('a value too small or too large to lay out falls back to the rule at rest', () => {
     for (const raw of ['5e-324', '1e308']) {
-      const scale = scaleFor(answer('in', raw));
+      const scale = scaleFor(answer('ft', raw));
       expect(scale.reading).toBe(false);
-      expect(scale.unit.id).toBe('in');
+      expect(scale.named).toBe(true);
+      expect(scale.unit.id).toBe('ft');
+      expect(scale.key).toBe(scaleFor(undefined, 'ft').key);
     }
   });
 

@@ -78,7 +78,10 @@ export function initConverter(form: HTMLFormElement): void {
       return;
     }
     const sameRule =
-      before.unit.id === scale.unit.id && before.output.id === scale.output.id && before.step === scale.step;
+      before.named === scale.named &&
+      before.unit.id === scale.unit.id &&
+      before.output.id === scale.output.id &&
+      before.step === scale.step;
     if (sameRule) {
       const slide = ((scale.value - before.value) / scale.step) * MAJOR;
       const shift = Math.max(-WIDTH / 2, Math.min(WIDTH / 2, slide));

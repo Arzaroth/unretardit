@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 test('the home page states the rule, the form and the table', async ({ page }) => {
   await page.goto('/');
@@ -31,6 +31,16 @@ test('the answer is live as you type, without a button', async ({ page }) => {
   await expect(page.getByText('Type a value and pick a unit.')).toBeHidden();
 });
 
+async function stampsInView(page: Page): Promise<boolean[]> {
+  return page.locator('[data-tape] .stamp').evaluateAll((stamps) =>
+    stamps.map((stamp) => {
+      const box = stamp.getBoundingClientRect();
+      const frame = stamp.closest('svg')!.getBoundingClientRect();
+      return box.left >= frame.left && box.right <= frame.right;
+    }),
+  );
+}
+
 test('the rules lie at rest until there is a reading, then take the hairline', async ({ page }) => {
   await page.goto('/');
 
@@ -40,6 +50,7 @@ test('the rules lie at rest until there is a reading, then take the hairline', a
   await expect(tape.locator('.steel .stamp')).toHaveText('metric');
   await expect(tape.locator('.figure')).toHaveCount(0);
   await expect(page.locator('[data-hairline]')).toBeHidden();
+  expect(await stampsInView(page)).toEqual([true, true]);
 
   await page.getByLabel('Imperial or US').selectOption('mi');
   await expect(tape).toHaveAttribute('aria-label', 'A mile rule lying against a metre rule.');
@@ -165,6 +176,35 @@ test('a lookup row leads to the same answer', async ({ page }) => {
 
   await expect(page).toHaveURL('/length/mi/1');
   await expect(page.locator('.answer .to')).toContainText('1609.344');
+});
+
+test('with the unit put back to none, the rules name no unit again', async ({ page }) => {
+  await page.goto('/length/in/5/cm');
+
+  const tape = page.locator('[data-tape]');
+  await expect(tape).toHaveAttribute(
+    'aria-label',
+    'An inch rule lying against a centimetre rule, with a hairline at 5 in.',
+  );
+
+  await page.getByLabel('Imperial or US').selectOption('');
+
+  await expect(tape).toHaveAttribute('aria-label', 'An imperial rule lying against a metric rule.');
+  await expect(tape.locator('.boxwood .stamp')).toHaveText('imperial');
+  await expect(tape.locator('.steel .stamp')).toHaveText('metric');
+  await expect(tape.locator('.figure')).toHaveCount(0);
+  await expect(page.locator('[data-hairline]')).toBeHidden();
+  expect(await stampsInView(page)).toEqual([true, true]);
+});
+
+test('the dead ends lay down rules that name no unit', async ({ page }) => {
+  for (const address of ['/length/smoot/1', '/nothing/here']) {
+    await page.goto(address);
+
+    const tape = page.locator('[data-tape]');
+    await expect(tape).toHaveAttribute('aria-label', 'An imperial rule lying against a metric rule.');
+    await expect(tape.locator('.figure')).toHaveCount(0);
+  }
 });
 
 test('a wrong property, an unknown unit and a negative length are refused', async ({ page }) => {
