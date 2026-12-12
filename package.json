@@ -25,6 +25,8 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@astrojs/cloudflare": "^14.0.2",
+    "@fontsource-variable/sofia-sans-semi-condensed": "^5.3.1",
+    "@fontsource/im-fell-double-pica": "^5.3.1",
     "@playwright/test": "^1.66.0",
     "@types/node": "^22.20.4",
     "@vitest/coverage-v8": "^5.0.1",
