@@ -1,6 +1,13 @@
 ---
 import ConversionPage from '../../../../components/ConversionPage.astro';
+import { plainAnswer, VARY } from '../../../../lib/plain';
 
 const { property, unit, value, output } = Astro.params;
+
+const plain = plainAnswer(Astro.request, property, unit, value, output);
+if (plain) {
+  return plain;
+}
+Astro.response.headers.set('Vary', VARY);
 ---
 <ConversionPage {property} {unit} {value} {output} />

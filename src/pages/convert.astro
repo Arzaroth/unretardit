@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Converter from '../components/Converter.astro';
 import LookupList from '../components/LookupList.astro';
 import { answer, ConversionError } from '../lib/convert';
+import { plainText, VARY, wantsPlain } from '../lib/plain';
 import { canonicalPath } from '../lib/url';
 
 const url = new URL(Astro.request.url);
@@ -25,7 +26,12 @@ try {
   failure = error.message;
 }
 
+if (wantsPlain(Astro.request.headers)) {
+  return plainText(failure, 400);
+}
+
 Astro.response.status = 400;
+Astro.response.headers.set('Vary', VARY);
 ---
 <Base title="Not converted">
   <section class="dead-end">
