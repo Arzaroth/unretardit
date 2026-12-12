@@ -35,7 +35,10 @@ test('the rules lie at rest until there is a reading, then take the hairline', a
   await page.goto('/');
 
   const tape = page.locator('[data-tape]');
-  await expect(tape).toHaveAttribute('aria-label', 'An inch rule lying against a centimetre rule.');
+  await expect(tape).toHaveAttribute('aria-label', 'An imperial rule lying against a metric rule.');
+  await expect(tape.locator('.boxwood .stamp')).toHaveText('imperial');
+  await expect(tape.locator('.steel .stamp')).toHaveText('metric');
+  await expect(tape.locator('.figure')).toHaveCount(0);
   await expect(page.locator('[data-hairline]')).toBeHidden();
 
   await page.getByLabel('Imperial or US').selectOption('mi');

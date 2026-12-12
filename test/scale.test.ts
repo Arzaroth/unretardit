@@ -122,12 +122,26 @@ describe('the figures', () => {
 });
 
 describe('the scale at rest', () => {
-  test('with nothing picked it is the inch against the centimetre', () => {
+  test('with nothing picked the rules name no unit and carry no figures', () => {
     const scale = scaleFor();
+    const markup = drawScale(scale);
 
     expect(scale.reading).toBe(false);
-    expect(scale.unit.id).toBe('in');
-    expect(scale.output.id).toBe('cm');
+    expect(scale.named).toBe(false);
+    expect(markup).toMatch(/<text class="stamp"[^>]*>imperial<\/text>/);
+    expect(markup).toMatch(/<text class="stamp"[^>]*>metric<\/text>/);
+    expect(markup).not.toContain('class="figure');
+    expect(markup).not.toContain('inch');
+    expect(markup).toContain('class="tick rank-0"');
+  });
+
+  test('the inch picked is not the rules with nothing picked', () => {
+    const picked = scaleFor(undefined, 'in');
+
+    expect(picked.named).toBe(true);
+    expect(picked.key).not.toBe(scaleFor().key);
+    expect(drawScale(picked)).toMatch(/<text class="stamp"[^>]*>inch<\/text>/);
+    expect(drawScale(picked)).toContain('class="figure');
   });
 
   test('with a unit picked it is that unit against its SI one', () => {
@@ -187,7 +201,8 @@ describe('the drawing', () => {
   });
 
   test('it says what it shows', () => {
-    expect(describeScale(scaleFor())).toBe('An inch rule lying against a centimetre rule.');
+    expect(describeScale(scaleFor())).toBe('An imperial rule lying against a metric rule.');
+    expect(describeScale(scaleFor(undefined, 'in'))).toBe('An inch rule lying against a metre rule.');
     expect(describeScale(scaleFor(answer('mi', '2', 'km')))).toBe(
       'A mile rule lying against a kilometre rule, with a hairline at 2 mi.',
     );

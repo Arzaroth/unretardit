@@ -41,6 +41,7 @@ export interface Scale {
   readonly value: number;
   readonly step: number;
   readonly reading: boolean;
+  readonly named: boolean;
   readonly start: number;
   readonly imperial: readonly Tick[];
   readonly metric: readonly Tick[];
@@ -135,6 +136,7 @@ function build(unit: Unit, output: Metric, value: number, reading: boolean): Sca
     value,
     step,
     reading,
+    named: true,
     start: Math.max(-REACH, edge),
     imperial,
     metric,
@@ -146,7 +148,8 @@ function atRest(unitId: string): Scale {
   if (picked) {
     return build(picked, defaultMetricOf(picked.property), REST_VALUE, false);
   }
-  return build(unitById('in')!, metricById('length', 'cm')!, REST_VALUE, false);
+  const unnamed = build(unitById('in')!, metricById('length', 'cm')!, REST_VALUE, false);
+  return { ...unnamed, key: 'unnamed', named: false };
 }
 
 export function scaleFor(result?: Answer, unitId = ''): Scale {
@@ -194,19 +197,22 @@ function stamp(scale: Scale, name: string, baseline: number): string {
   return `<text class="stamp" x="${x(scale.start) - STAMP_GAP}" y="${baseline}">${name}</text>`;
 }
 
+const imperialName = (scale: Scale): string => (scale.named ? scale.unit.name : 'imperial');
+const metricName = (scale: Scale): string => (scale.named ? scale.output.name : 'metric');
+
 export function drawScale(scale: Scale): string {
   return [
     '<g class="blade boxwood">',
     `<rect class="body" x="0" y="0" width="${WIDTH}" height="${JOINT}"/>`,
-    stamp(scale, scale.unit.name, 74),
+    stamp(scale, imperialName(scale), 74),
     strokes(scale.imperial, IMPERIAL_TICKS, -1),
-    figures(scale.imperial, 46),
+    scale.named ? figures(scale.imperial, 46) : '',
     '</g>',
     '<g class="blade steel">',
     `<rect class="body" x="0" y="${JOINT}" width="${WIDTH}" height="${JOINT}"/>`,
-    stamp(scale, scale.output.name, 170),
+    stamp(scale, metricName(scale), 170),
     strokes(scale.metric, METRIC_TICKS, 1),
-    figures(scale.metric, 196),
+    scale.named ? figures(scale.metric, 196) : '',
     '</g>',
   ].join('');
 }
@@ -214,7 +220,7 @@ export function drawScale(scale: Scale): string {
 const withArticle = (name: string): string => `${/^[aeiou]/i.test(name) ? 'an' : 'a'} ${name}`;
 
 export function describeScale(scale: Scale): string {
-  const rules = `${withArticle(scale.unit.name)} rule lying against ${withArticle(scale.output.name)} rule`;
+  const rules = `${withArticle(imperialName(scale))} rule lying against ${withArticle(metricName(scale))} rule`;
   const sentence = scale.reading ? `${rules}, with a hairline at ${scale.value} ${scale.unit.symbol}.` : `${rules}.`;
   return sentence.charAt(0).toUpperCase() + sentence.slice(1);
 }
