@@ -14,16 +14,18 @@ keeping.
 *Unretardit* is the undo: the unit taken off. The name is the joke, so it is not
 renamed, and the copy never applies the word to a person.
 
-Status: live at <https://retard.arzaroth.com>, but only the scaffold so far: the
-page prints its version. The converter is the next milestone (ROADMAP M1 and M2).
+Status: live at <https://retard.arzaroth.com>. The converter, the page and the
+shareable answer URL are built; the plain-text answer and more properties are the
+next steps ([ROADMAP.md](ROADMAP.md)).
 
 ## Run it
 
 ```bash
-mise run dev      # the site with live reload on :4321
-mise run check    # the gate: types, coverage, build, shellcheck, em dash, release check
-mise run test     # the unit tests
-scripts/coverage.sh --check   # the same tests, lines held at 98%
+mise run dev       # the site with live reload on :4321
+mise run check     # the gate: types, coverage, build, shellcheck, em dash, release check
+npm test           # the unit tests
+npm run test:e2e   # the browser suite: desktop, phone, and JavaScript off
+scripts/coverage.sh --check   # the same unit tests, lines held at 98%
 ```
 
 ## Documentation
@@ -48,4 +50,4 @@ Every subject starts with the branch name in brackets. Releases go through the
 `release` skill, the docs sweep through the `brain` skill, and a finished branch
 through `feature-treatment`. The whole project holds 98% line coverage; Astro
 templates are not instrumented, so the pages are checked in a browser by the
-suite that arrives with M2.
+Playwright suite.

@@ -27,13 +27,17 @@ the idea carries over, which is not something a licence can hold.
 
 **Astro with vitest**, single package, TypeScript strict, Node 22.23.4 pinned. It
 is what the sibling sites (portfolio, marcdown.dev) are built with, so the gate,
-the CI shape and the deploy are already known, and the build output is plain HTML,
-which is the right output for a page that must work without JavaScript.
+the CI shape and the deploy are already known, and the output is plain HTML, which
+is the right output for a page that must work without JavaScript. Astro renders on
+the server through `@astrojs/cloudflare`, with the home page prerendered; the
+converter needs a request to read and answer.
 
-Playwright joins with M2 for the browser suite, because the Astro templates sit
-outside the coverage measurement.
+Playwright joins with the browser suite, because the Astro templates sit outside the
+coverage measurement: the page is checked in Chromium on a desktop and a phone, with
+and without JavaScript, instead of being measured as a percentage.
 
-*Sources*: `package.json`, `vitest.config.ts`, `.mise.toml`.
+*Sources*: `package.json`, `vitest.config.ts`, `playwright.config.ts`,
+`astro.config.mjs`, `.mise.toml`.
 
 ## The one-way rule
 
@@ -58,13 +62,13 @@ would be wrong for temperature, and the tests would pass anyway.
 
 ## Rounding
 
-At most six significant figures, trailing zeros trimmed, exact cases printed
-exactly, and the input never reformatted. Six is the length where a value that is
-exact by definition still looks exact (a mile is 1609.344 m), so the site can show
-its precision instead of hiding it. A plain `toFixed` would have been the default
-and would have made 1/3 of a foot look wrong.
+At most twelve significant figures printed as they come, then six, trailing zeros
+trimmed, exact cases printed exactly, and the input never reformatted. Twelve lets a
+value that is exact by definition still look exact (a mile is 1609.344 m) while a
+long float from a derived factor rounds to something readable. A plain `toFixed`
+would have been the default and would have made 1/3 of a foot look wrong.
 
-*Sources*: `ROADMAP.md` M1, `brain/architecture/converter.md`.
+*Sources*: `src/lib/format.ts`, `brain/architecture/converter.md#rounding`.
 
 ## The page stays plain HTML, enhanced
 
@@ -78,12 +82,16 @@ no fonts from elsewhere, no cookie banner: a joke site that asks for nothing.
 
 ## Hosting
 
-**Cloudflare**, through wrangler (`npx wrangler deploy` serves `dist/` as static
-assets) with `CLOUDFLARE_API_TOKEN`, as marcdown.dev deploys, on the existing
-`arzaroth.com` zone. The domain is **`retard.arzaroth.com`** for now, chosen
-because it is the joke in one word and needs no purchase; `unretard.it` is the
-name to buy later, and the route in `wrangler.jsonc` and `site` in
-`astro.config.mjs` are the two places to change when it happens
+**Cloudflare**, through wrangler, as marcdown.dev deploys, on the existing
+`arzaroth.com` zone. The Astro build emits a worker (`dist/server/entry.mjs`) and
+its static assets (`dist/client/`), and the adapter merges the root `wrangler.jsonc`
+into `dist/server/wrangler.json`, so the deploy is
+`npx wrangler deploy -c dist/server/wrangler.json`. A small post-build step,
+`tools/trim_wrangler.mjs`, drops the `SESSION` KV and `IMAGES` bindings the adapter
+adds by default and the site never asks for. The domain is **`retard.arzaroth.com`**
+for now, chosen because it is the joke in one word and needs no purchase;
+`unretard.it` is the name to buy later, and the route in `wrangler.jsonc` and `site`
+in `astro.config.mjs` are the two places to change when it happens
 ([TODO.md](../TODO.md)).
 
 The source of truth is Forgejo (`Arzaroth/unretardit`) with GitHub as the mirror,

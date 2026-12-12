@@ -7,9 +7,11 @@ disagrees with it, fix the doc. Docs marked **(Planned)** describe the agreed
 design ahead of the code.
 
 unretardit is a one-way converter: imperial and US customary units in, metric
-out, never the other way. It is a static Astro site with the conversion in a
-plain TypeScript module, and the page is a form around that module. Built so far:
-the scaffold, the gate, CI, and a page that prints the version.
+out, never the other way. It is an Astro site with the conversion in a plain
+TypeScript module, the answer pages rendered on the server, and the home page
+prerendered as static HTML. Built: the scaffold and the gate; the unit model,
+factors and temperature; the page, the form and the quick lookup; the shareable
+answer URL; and the browser suite.
 
 ## Topics
 

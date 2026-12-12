@@ -5,7 +5,5 @@ design.
 
 | Doc | Feature | State |
 | --- | --- | --- |
-| [converter-page.md](converter-page.md) | The page: the input, the answer, the quick lookup, the voice | Planned |
-| [shareable-result.md](shareable-result.md) | An answer as a URL | Planned |
-
-The only thing built so far is a page that prints the project's version.
+| [converter-page.md](converter-page.md) | The page: the input, the answer, the quick lookup, the voice | Built |
+| [shareable-result.md](shareable-result.md) | An answer as a URL | Built |

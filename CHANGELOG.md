@@ -13,5 +13,13 @@ with no dated section here.
 
 ### Added
 
+- The converter: ten properties and their imperial and US customary units, converted
+  to metric from the published definitions, with temperature on its own functions.
+- The page: a value and unit form that works with JavaScript off, the answer page,
+  the quick lookup table, and a flat 404 for what the model refuses.
+- The shareable result: every answer is a URL, `/<property>/<unit>/<value>`, with a
+  copy button when the browser can copy.
+- The browser suite: the page in a desktop and a phone viewport, with and without
+  JavaScript, run in CI.
 - The site skeleton, published at <https://retard.arzaroth.com> by the deploy
   workflow.

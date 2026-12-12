@@ -26,51 +26,52 @@ code. Each milestone ends with something usable.
       `arzaroth.com` zone, at `retard.arzaroth.com`. `unretard.it` is the name to
       buy later ([TODO.md](TODO.md)).
 
-## M1 - The converter core
+## M1 - The converter core (done)
 
-- [ ] The unit model: a property (acceleration, area, density, length, mass,
+- [x] The unit model: a property (acceleration, area, density, length, mass,
       pressure, temperature, velocity, volume, volume flow), each with its units
       and a factor to the SI one. Temperature is the only one that needs an
       increment as well as a factor, since its scales do not start at zero, so
       it keeps its own conversion function rather than a factor
       ([converter](brain/architecture/converter.md)).
-- [ ] Values from the published definitions: the yard, pound, ounce, gallon,
+- [x] Values from the published definitions: the yard, pound, ounce, gallon,
       mile, inch and the knots or mph forms taken from NIST SP 811 and the SI
       brochure, not from a table copied off the old site. Each factor gets a
       golden test against its exact definition (the inch is 0.0254 m by
       construction since 1959, so the test asserts exactness rather than a
       rounded value).
-- [ ] Rounding decided: at most six significant figures, trailing zeros trimmed,
-      and the exact cases print exactly. The number the user typed is never
-      reformatted.
-- [ ] The refusal: the core exposes no reverse conversion at all, so the
+- [x] Rounding decided: at most twelve significant figures as they come, then six
+      significant figures with trailing zeros trimmed, and the exact cases print
+      exactly. The number the user typed is never reformatted
+      ([rounding](brain/architecture/converter.md#rounding)).
+- [x] The refusal: the core exposes no reverse conversion at all, so the
       one-way rule is a property of the code, not of the copy. A test asserts
       that no unit table can be walked backwards.
 
-## M2 - The page
+## M2 - The page (done)
 
-- [ ] The layout: one input, the unit, the answer, the quick lookup table. Plain
+- [x] The layout: one input, the unit, the answer, the quick lookup table. Plain
       HTML with progressive enhancement, so the conversion works with JavaScript
-      off: the form posts to the same URL and the server renders the answer.
+      off: the form posts to the server and the answer is rendered there.
       Monospace, no font fetched from anywhere, and a design that does not look
       like a framework default
       ([converter page](brain/features/converter-page.md)).
-- [ ] The copy: the header, the refusal line, the about paragraph, the quick
+- [x] The copy: the header, the refusal line, the about paragraph, the quick
       lookup captions, all rewritten in this project's voice rather than
       transcribed from the Wayback Machine
       ([voice](CLAUDE.md#voice)).
-- [ ] The browser suite: the page in a desktop and a phone browser, with and
+- [x] The browser suite: the page in a desktop and a phone browser, with and
       without JavaScript, since the Astro templates are outside the coverage
       measurement.
-- [ ] The quick lookup table: the handful of everyday conversions, rendered from
+- [x] The quick lookup table: the handful of everyday conversions, rendered from
       the same unit model as the converter, so the page and the table can never
       disagree.
 
-## M3 - Sharing and deployment
+## M3 - Sharing and deployment (done)
 
-- [ ] The shareable result: a URL carrying the property, the unit and the value,
+- [x] The shareable result: a URL carrying the property, the unit and the value,
       so an answer is a link rather than a screenshot. No storage, no cookie, no
-      session: the query string is the whole state
+      session: the URL is the whole state
       ([shareable result](brain/features/shareable-result.md)).
 - [x] The deploy: the Cloudflare worker and its route are in `wrangler.jsonc`,
       `CLOUDFLARE_API_TOKEN` is a repository secret, and the workflow runs the

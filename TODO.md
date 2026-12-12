@@ -4,29 +4,24 @@ The next concrete work, in the order it should happen, with the reasoning behind
 it. The long view is in [ROADMAP.md](ROADMAP.md). Effort is S / M / L and
 deliberately pessimistic.
 
-## Now: the converter core (M1)
+## Now: the first release
 
-The unit model and the factors, with the golden tests against the definitions.
-It is the whole product: the page is only a form around it, so building the core
-first keeps the copy from inventing numbers the code cannot produce (M).
+The converter, the page and the shareable result are built and the gate is green;
+the next move is the first release, `v0.1.0`, cut through the `release` skill so the
+CHANGELOG gains its dated section, the tag matches the version, and the deploy
+workflow publishes it (S).
 
-Before writing it, the two open numbers:
+## Then: the plain-text answer
 
-- Significant figures. Six is the proposal, since the old site showed long
-  strings of digits and that is part of the joke: the answer for a mile is
-  1609.344, exact, and printing 1609.3440000000001 is funnier than rounding it
-  politely. Decide whether an input with two digits gets two back (S).
-- Which units each property keeps. The old site had nine properties and a quick
-  lookup table; the table is the place where the everyday units live, so the set
-  should be read from the Wayback captures before it is rewritten (S).
+`curl` against a shareable URL should print the answer, not the HTML page, which is
+the terminal half of the joke the URL already makes. It is a content negotiation
+branch on the answer route, not a second implementation (M).
 
-## Then: the copy
+## Later
 
-Written in this project's voice, not transcribed from the archive. The archive is
-the source for what the site did, not for its sentences (M). One line to decide
-now: whether the footer credits the original author. The proposal is yes, one
-short line, with the link, since the idea is theirs and only the code and the text
-are new.
+- More properties (energy, force, power, time) and the fuel-economy reciprocal
+  case. Only the ones with a joke worth telling; see [ROADMAP.md](ROADMAP.md).
+- A print stylesheet for the answer page.
 
 ## Open decisions
 
