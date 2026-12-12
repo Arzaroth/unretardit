@@ -1,17 +1,29 @@
 ---
-import { siteVersion } from '../lib/version';
+export const prerender = true;
+
+import Base from '../layouts/Base.astro';
+import ConverterForm from '../components/ConverterForm.astro';
+import LookupList from '../components/LookupList.astro';
+
+const canonical = Astro.site ? new URL('/', Astro.site).href : undefined;
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>unretardit</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  </head>
-  <body>
-    <h1>unretardit</h1>
-    <p>The remake of tononretard.com. The converter lands with M1 and M2.</p>
-    <p>Version {siteVersion}.</p>
-  </body>
-</html>
+<Base {canonical}>
+  <ConverterForm />
+  <LookupList />
+  <section class="prose">
+    <h2 id="about">What this is</h2>
+    <p>
+      This site converts imperial and US customary units to metric. It does not convert back. That is
+      not an oversight.
+    </p>
+    <p>
+      A mile is 1609.344 metres, exactly, by agreement since 1959. The factors here come from the
+      published definitions, so the answer is the one a standards body would give you, without the
+      unit you had to look up.
+    </p>
+    <p>
+      The idea is <a href="https://tononretard.com">tononretard.com</a>'s, which is where this
+      started. Nothing in this version is theirs.
+    </p>
+  </section>
+</Base>

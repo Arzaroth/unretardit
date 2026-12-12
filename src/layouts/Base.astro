@@ -1,0 +1,52 @@
+---
+import '../styles/site.css';
+import { siteVersion } from '../lib/version';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+}
+
+const {
+  title = 'unretardit',
+  description = 'Imperial and US customary units in, metric out. A one-way converter that does not go back.',
+  canonical,
+} = Astro.props;
+
+const heading = title === 'unretardit' ? title : `${title} - unretardit`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{heading}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="unretardit" />
+    <meta property="og:title" content={heading} />
+    <meta property="og:description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="masthead">
+        <h1 class="wordmark"><a href="/">unretardit</a></h1>
+        <p class="tagline">Imperial units in. Metric out. Not the other way.</p>
+      </header>
+      <main>
+        <slot />
+      </main>
+      <footer>
+        <p>There is no conversion back. That is not an oversight.</p>
+        <p>Version {siteVersion}.</p>
+      </footer>
+    </div>
+  </body>
+</html>

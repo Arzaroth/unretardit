@@ -1,1 +1,3 @@
-export const siteVersion = '0.0.0';
+import pkg from '../../package.json';
+
+export const siteVersion: string = pkg.version;

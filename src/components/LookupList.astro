@@ -1,0 +1,28 @@
+---
+import { lookupRows } from '../lib/lookup';
+
+const rows = lookupRows();
+---
+<section>
+  <h2 id="lookup">The everyday ones</h2>
+  <table class="lookup">
+    <thead>
+      <tr>
+        <th scope="col">Imperial or US</th>
+        <th scope="col">Metric</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            <th scope="row">
+              <a href={row.path}>{row.input} {row.unit.symbol}</a>
+            </th>
+            <td>{row.metric} {row.metricSymbol}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</section>

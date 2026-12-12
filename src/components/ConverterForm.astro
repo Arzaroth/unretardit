@@ -1,0 +1,63 @@
+---
+import { propertyList, unitsOf } from '../lib/units';
+
+interface Props {
+  value?: string;
+  unit?: string;
+}
+
+const { value = '', unit = '' } = Astro.props;
+---
+<form class="converter" method="get" action="/convert" data-converter>
+  <div class="field value">
+    <label for="value">Value</label>
+    <input
+      id="value"
+      type="text"
+      name="value"
+      value={value}
+      inputmode="decimal"
+      autocomplete="off"
+      spellcheck="false"
+      required
+    />
+  </div>
+  <div class="field unit">
+    <label for="unit">Unit</label>
+    <select id="unit" name="unit" required>
+      <option value="">Pick one</option>
+      {
+        propertyList().map((property) => (
+          <optgroup label={property.name}>
+            {unitsOf(property.id).map((candidate) => (
+              <option
+                value={candidate.id}
+                data-path={`/${candidate.property}/${candidate.id}`}
+                selected={candidate.id === unit}
+              >
+                {candidate.name} ({candidate.symbol})
+              </option>
+            ))}
+          </optgroup>
+        ))
+      }
+    </select>
+  </div>
+  <button type="submit">Convert</button>
+</form>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-converter]')) {
+    form.addEventListener('submit', (event) => {
+      const data = new FormData(form);
+      const value = String(data.get('value') ?? '').trim();
+      const select = form.querySelector<HTMLSelectElement>('select[name="unit"]');
+      const path = select?.selectedOptions[0]?.dataset.path;
+      if (!path || value === '') {
+        return;
+      }
+      event.preventDefault();
+      window.location.assign(`${path}/${encodeURIComponent(value)}`);
+    });
+  }
+</script>
