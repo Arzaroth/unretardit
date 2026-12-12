@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { propertyList, UNITS, unitById, unitsOf, propertyById, type Unit } from '../src/lib/units';
+import { defaultMetricOf, metricById, propertyList, UNITS, unitById, unitsOf, propertyById, type Unit } from '../src/lib/units';
 
 function get(id: string): Unit {
   const unit = unitById(id);
@@ -141,11 +141,51 @@ describe('the catalogue', () => {
 
   test('temperature is the only property with its own function', () => {
     const temperature = UNITS.filter((unit) => unit.kind === 'temperature');
-    expect(temperature.map((unit) => unit.id).sort()).toEqual(['f', 'k', 'r']);
+    expect(temperature.map((unit) => unit.id).sort()).toEqual(['f', 'r']);
     for (const unit of temperature) {
       expect(unit.property).toBe('temperature');
       expect('factor' in unit).toBe(false);
     }
+  });
+
+  test('every property has a metric catalogue, the SI unit first', () => {
+    for (const property of propertyList()) {
+      expect(property.metrics.length).toBeGreaterThan(0);
+      expect(property.metrics[0]).toBe(property.metric);
+      expect(property.metrics[0]?.id).toBe(defaultMetricOf(property.id).id);
+    }
+  });
+
+  test('a metric id is unique inside its property and can be looked up', () => {
+    for (const property of propertyList()) {
+      const ids = property.metrics.map((metric) => metric.id);
+      expect(new Set(ids).size).toBe(ids.length);
+      for (const metric of property.metrics) {
+        expect(metricById(property.id, metric.id)).toBe(metric);
+        expect(metric.name.length).toBeGreaterThan(0);
+        expect(metric.symbol.length).toBeGreaterThan(0);
+      }
+      expect(metricById(property.id, 'smoot')).toBeUndefined();
+    }
+  });
+
+  test('the metric output is the SI value or a scaled one', () => {
+    expect(defaultMetricOf('length').fromBase(1609.344)).toBe(1609.344);
+    expect(metricById('length', 'km')?.fromBase(1609.344)).toBe(1.609344);
+    expect(metricById('mass', 'g')?.fromBase(0.45359237)).toBeCloseTo(453.59237, 12);
+    expect(metricById('temperature', 'k')?.fromBase(0)).toBe(273.15);
+  });
+
+  test('every metric turns a base value into a finite one', () => {
+    for (const property of propertyList()) {
+      for (const metric of property.metrics) {
+        expect(Number.isFinite(metric.fromBase(1.5))).toBe(true);
+      }
+    }
+  });
+
+  test('an unknown property has no entry', () => {
+    expect(propertyById('smoot')).toBeUndefined();
   });
 
   test('there is nothing to convert back with', async () => {

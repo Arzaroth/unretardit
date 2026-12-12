@@ -13,10 +13,18 @@ export const PROPERTY_IDS = [
 
 export type PropertyId = (typeof PROPERTY_IDS)[number];
 
+export interface Metric {
+  readonly id: string;
+  readonly name: string;
+  readonly symbol: string;
+  readonly fromBase: (value: number) => number;
+}
+
 export interface Property {
   readonly id: PropertyId;
   readonly name: string;
-  readonly metric: { readonly name: string; readonly symbol: string };
+  readonly metric: Metric;
+  readonly metrics: readonly Metric[];
 }
 
 interface UnitBase {
@@ -38,28 +46,120 @@ export interface TemperatureUnit extends UnitBase {
 
 export type Unit = FactorUnit | TemperatureUnit;
 
-export const PROPERTIES: Readonly<Record<PropertyId, Property>> = {
-  length: { id: 'length', name: 'Length', metric: { name: 'metre', symbol: 'm' } },
-  mass: { id: 'mass', name: 'Mass', metric: { name: 'kilogram', symbol: 'kg' } },
-  area: { id: 'area', name: 'Area', metric: { name: 'square metre', symbol: 'm²' } },
-  volume: { id: 'volume', name: 'Volume', metric: { name: 'litre', symbol: 'L' } },
+const scale = (id: string, name: string, symbol: string, size: number): Metric => ({
+  id,
+  name,
+  symbol,
+  fromBase: (value) => value / size,
+});
+
+const offset = (id: string, name: string, symbol: string, shift: number): Metric => ({
+  id,
+  name,
+  symbol,
+  fromBase: (value) => value + shift,
+});
+
+const PROPERTY_DATA: Readonly<Record<PropertyId, { name: string; metrics: readonly Metric[] }>> = {
+  length: {
+    name: 'Length',
+    metrics: [
+      scale('m', 'metre', 'm', 1),
+      scale('km', 'kilometre', 'km', 1000),
+      scale('cm', 'centimetre', 'cm', 0.01),
+      scale('mm', 'millimetre', 'mm', 0.001),
+    ],
+  },
+  mass: {
+    name: 'Mass',
+    metrics: [
+      scale('kg', 'kilogram', 'kg', 1),
+      scale('g', 'gram', 'g', 0.001),
+      scale('mg', 'milligram', 'mg', 0.000001),
+      scale('t', 'tonne', 't', 1000),
+    ],
+  },
+  area: {
+    name: 'Area',
+    metrics: [
+      scale('m2', 'square metre', 'm²', 1),
+      scale('km2', 'square kilometre', 'km²', 1000000),
+      scale('cm2', 'square centimetre', 'cm²', 0.0001),
+      scale('ha', 'hectare', 'ha', 10000),
+    ],
+  },
+  volume: {
+    name: 'Volume',
+    metrics: [
+      scale('l', 'litre', 'L', 1),
+      scale('ml', 'millilitre', 'mL', 0.001),
+      scale('m3', 'cubic metre', 'm³', 1000),
+    ],
+  },
   'volume-flow': {
-    id: 'volume-flow',
     name: 'Volume flow',
-    metric: { name: 'litre per second', symbol: 'L/s' },
+    metrics: [
+      scale('l-s', 'litre per second', 'L/s', 1),
+      scale('m3-s', 'cubic metre per second', 'm³/s', 1000),
+      scale('l-min', 'litre per minute', 'L/min', 1 / 60),
+      scale('ml-s', 'millilitre per second', 'mL/s', 0.001),
+    ],
   },
-  density: { id: 'density', name: 'Density', metric: { name: 'kilogram per cubic metre', symbol: 'kg/m³' } },
-  pressure: { id: 'pressure', name: 'Pressure', metric: { name: 'pascal', symbol: 'Pa' } },
-  velocity: { id: 'velocity', name: 'Velocity', metric: { name: 'metre per second', symbol: 'm/s' } },
+  density: {
+    name: 'Density',
+    metrics: [
+      scale('kg-m3', 'kilogram per cubic metre', 'kg/m³', 1),
+      scale('g-cm3', 'gram per cubic centimetre', 'g/cm³', 1000),
+      scale('g-l', 'gram per litre', 'g/L', 1),
+    ],
+  },
+  pressure: {
+    name: 'Pressure',
+    metrics: [
+      scale('pa', 'pascal', 'Pa', 1),
+      scale('kpa', 'kilopascal', 'kPa', 1000),
+      scale('mpa', 'megapascal', 'MPa', 1000000),
+      scale('bar', 'bar', 'bar', 100000),
+    ],
+  },
+  velocity: {
+    name: 'Velocity',
+    metrics: [
+      scale('m-s', 'metre per second', 'm/s', 1),
+      scale('km-h', 'kilometre per hour', 'km/h', 1 / 3.6),
+      scale('km-s', 'kilometre per second', 'km/s', 1000),
+      scale('cm-s', 'centimetre per second', 'cm/s', 0.01),
+    ],
+  },
   acceleration: {
-    id: 'acceleration',
     name: 'Acceleration',
-    metric: { name: 'metre per second squared', symbol: 'm/s²' },
+    metrics: [
+      scale('m-s2', 'metre per second squared', 'm/s²', 1),
+      scale('cm-s2', 'centimetre per second squared', 'cm/s²', 0.01),
+      scale('mm-s2', 'millimetre per second squared', 'mm/s²', 0.001),
+    ],
   },
-  temperature: { id: 'temperature', name: 'Temperature', metric: { name: 'degree Celsius', symbol: '°C' } },
+  temperature: {
+    name: 'Temperature',
+    metrics: [offset('c', 'degree Celsius', '°C', 0), offset('k', 'kelvin', 'K', 273.15)],
+  },
 };
 
+export const PROPERTIES: Readonly<Record<PropertyId, Property>> = Object.fromEntries(
+  PROPERTY_IDS.map((id) => {
+    const { name, metrics } = PROPERTY_DATA[id];
+    return [id, { id, name, metric: metrics[0]!, metrics }];
+  }),
+) as Readonly<Record<PropertyId, Property>>;
+
 export const propertyList = (): readonly Property[] => PROPERTY_IDS.map((id) => PROPERTIES[id]);
+
+export const metricsOf = (property: PropertyId): readonly Metric[] => PROPERTIES[property].metrics;
+
+export const defaultMetricOf = (property: PropertyId): Metric => PROPERTIES[property].metric;
+
+export const metricById = (property: PropertyId, id: string): Metric | undefined =>
+  PROPERTIES[property].metrics.find((metric) => metric.id === id);
 
 const factor = (
   id: string,
@@ -131,7 +231,6 @@ export const UNITS: readonly Unit[] = [
   factor('g', 'acceleration', 'standard gravity', 'g', 9.80665),
 
   { kind: 'temperature', id: 'f', property: 'temperature', name: 'degree Fahrenheit', symbol: '°F', toMetric: (value) => ((value - 32) * 5) / 9 },
-  { kind: 'temperature', id: 'k', property: 'temperature', name: 'kelvin', symbol: 'K', toMetric: (value) => value - 273.15 },
   { kind: 'temperature', id: 'r', property: 'temperature', name: 'degree Rankine', symbol: '°R', toMetric: (value) => ((value - 491.67) * 5) / 9 },
 ];
 

@@ -71,14 +71,6 @@ describe('temperature', () => {
   });
 
   test.each([
-    ['0', '-273.15'],
-    ['273.15', '0'],
-    ['300', '26.85'],
-  ])('%s K is %s C', (raw, expected) => {
-    expect(answer('k', raw).text).toBe(expected);
-  });
-
-  test.each([
     ['491.67', '0'],
     ['671.67', '100'],
   ])('%s R is %s C', (raw, expected) => {
@@ -88,6 +80,49 @@ describe('temperature', () => {
   test('temperature is the only property that accepts a negative value', () => {
     expect(answer('f', '-40').metric).toBe(-40);
     expect(() => answer('mi', '-1')).toThrow(ConversionError);
+  });
+
+  test('a temperature can come out in kelvin', () => {
+    expect(answer('f', '32', 'k')).toMatchObject({ metric: 273.15, text: '273.15' });
+    expect(answer('f', '98.6', 'k').text).toBe('310.15');
+    expect(answer('f', '-459.67', 'k').text).toBe('0');
+  });
+});
+
+describe('the metric output', () => {
+  test('the default output is the SI unit of the property', () => {
+    expect(answer('mi', '1').output).toMatchObject({ id: 'm', symbol: 'm' });
+    expect(answer('gal', '1').output.id).toBe('l');
+    expect(answer('f', '32').output.id).toBe('c');
+  });
+
+  test('a request can ask for another metric unit', () => {
+    expect(answer('mi', '1', 'km')).toMatchObject({ metric: 1.609344, text: '1.609344' });
+    expect(answer('mi', '1', 'km').output.symbol).toBe('km');
+    expect(answer('mi', '1', 'cm').text).toBe('160934.4');
+    expect(answer('gal', '1', 'ml').text).toBe('3785.411784');
+    expect(answer('mph', '60', 'km-h').text).toBe('96.5606');
+  });
+
+  test('a metric unit from another property is refused', () => {
+    try {
+      answer('mi', '1', 'kg');
+      throw new Error('expected a refusal');
+    } catch (error) {
+      expect(error).toBeInstanceOf(ConversionError);
+      expect((error as ConversionError).failure).toBe('output');
+      expect((error as ConversionError).message).toBe('That is not a metric unit here.');
+    }
+  });
+
+  test('an unknown metric unit is refused the same way', () => {
+    expect(() => answer('mi', '1', 'smoot')).toThrow('That is not a metric unit here.');
+    expect(() => answer('mi', '1', '')).not.toThrow();
+  });
+
+  test('an answer too large in the chosen unit is refused', () => {
+    expect(() => answer('mi', '1.7e308')).toThrow(ConversionError);
+    expect(() => answer('mi', '1e303', 'mm')).toThrow(ConversionError);
   });
 });
 
