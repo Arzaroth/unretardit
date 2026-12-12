@@ -19,3 +19,38 @@ export function formatMetric(value: number): string {
   }
   return String(Number(value.toPrecision(ROUNDED_DIGITS)));
 }
+
+const SHAPE = /^(-?)(\d+)(?:\.(\d+))?(e[+-]\d+)?$/;
+const UNSPLIT = 4;
+
+function threes(digits: string, fromRight: boolean): string[] {
+  if (digits.length <= UNSPLIT) {
+    return [digits];
+  }
+  const groups: string[] = [];
+  const lead = fromRight ? digits.length % 3 : 0;
+  if (lead > 0) {
+    groups.push(digits.slice(0, lead));
+  }
+  for (let index = lead; index < digits.length; index += 3) {
+    groups.push(digits.slice(index, index + 3));
+  }
+  return groups;
+}
+
+export function groupDigits(text: string): string[] {
+  const match = SHAPE.exec(text);
+  if (!match) {
+    return [text];
+  }
+  const [, sign = '', whole = '', fraction = '', exponent = ''] = match;
+  const groups = threes(whole, true);
+  if (fraction !== '') {
+    const [head = '', ...rest] = threes(fraction, false);
+    groups[groups.length - 1] += `.${head}`;
+    groups.push(...rest);
+  }
+  groups[0] = sign + groups[0];
+  groups[groups.length - 1] += exponent;
+  return groups;
+}
