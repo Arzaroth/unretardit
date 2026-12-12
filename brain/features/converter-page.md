@@ -27,6 +27,7 @@ The home page is prerendered at build time. The answer routes are rendered per r
 An answer is a server-rendered page at `/<property>/<unit>/<value>`, with the metric unit as an
 optional fourth segment. The page shows the form filled in with the value as typed, the rules with
 the hairline on it, the answer in large type, the metric links and the link to the same answer.
+A terminal that asks for the same address gets the number alone ([plain answer](plain-answer.md)).
 
 The answer is spaced the SI way: digits in groups of three counted from the decimal point, with a
 thin gap and no comma, and a run of four left whole. The gaps are spacing, not characters, so a
@@ -35,7 +36,7 @@ copied answer is the plain number (`groupDigits` in `src/lib/format.ts`).
 The route refuses what the model refuses: a unit under the wrong property, an unknown unit, a value
 that is not a number, a negative measurement that is not a temperature, and a metric unit from
 another property. Each gets one flat sentence and a `404`. A failed form submission gets a `400` and
-the form back with what was typed.
+the form back with what was typed. A terminal gets the same sentence and status as one line of text.
 
 ## The look
 

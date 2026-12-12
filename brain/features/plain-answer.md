@@ -14,18 +14,23 @@ else. The unit is the one the address names, or the SI unit of the property when
 
 ## Who gets it
 
-`wantsPlain` in `src/lib/plain.ts` decides from two request headers.
+`wantsPlain` in `src/lib/plain.ts` decides from two request headers. It weighs `text/plain` against
+`text/html` in `Accept`, each by the closest range that covers it (the type itself, then `text/*`,
+then `*/*`), and takes the first row that fits.
 
 | The request | The reply |
 | --- | --- |
-| `Accept` names `text/html` at least as strongly as `text/plain` | the page |
-| `Accept` names `text/plain` more strongly than `text/html` | the plain answer |
-| `Accept` names neither, and the `User-Agent` is curl, Wget, HTTPie, xh or PowerShell | the plain answer |
+| `Accept` refuses `text/plain` (`q=0`) | the page |
+| `Accept` weighs `text/plain` above `text/html` | the plain answer |
+| `Accept` weighs `text/html` above `text/plain` | the page |
+| They weigh the same, or there is no `Accept`, and the `User-Agent` is curl, Wget, HTTPie, xh or PowerShell | the plain answer |
 | anything else | the page |
 
 So a browser gets the page, `curl` gets the number, `curl -H 'Accept: text/html'` gets the page, and
 anything at all can ask for `text/plain`. A link preview asks for anything under its own name, and
-it gets the page, since it wants the title ([why](../decisions.md#the-plain-answer)).
+it gets the page, since it wants the title. So does a library that lists `text/plain` beside `*/*`
+([why](../decisions.md#the-plain-answer)). A weight that cannot be read is ignored with its range,
+and one outside 0 to 1 is held to it.
 
 Both replies carry `Vary: Accept, User-Agent`, so a cache between the site and the reader keeps the
 two apart.
@@ -33,9 +38,9 @@ two apart.
 ## What is refused
 
 A refused address prints the sentence the page would print, with the same status: `No such unit
-here.` with a 404, and so on. The form address `/convert` redirects a terminal to the answer like
-anyone else (`curl -L` follows it), and prints the refusal with its 400 when the value does not
-convert.
+here.` with a 404, and so on. The form address `/convert` treats a terminal like
+anyone else: it redirects to the answer, or to the home page when no unit is given. Only its refusal
+differs, which is printed as a line with its 400.
 
 The home page and the 404 page are prerendered files, so they are HTML for everyone.
 

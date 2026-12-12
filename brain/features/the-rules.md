@@ -24,10 +24,10 @@ absolute zero instead. A figure longer than six characters is written with an ex
 ## At rest
 
 With no value there is nothing to read, so there is no hairline. Until a unit is picked the rules
-name none: they are stamped "imperial" and "metric" and carry marks without figures. Then they
-show that unit against its SI one. A value the model refuses
-puts the rules back at rest. The dead-end pages (`404`, a refused path) lay the same rules under the
-sentence.
+name none: they are stamped "imperial" and "metric" and carry marks without figures, and they begin
+just left of the middle, so the stamps are in view on the narrowest phone. Then they show that unit
+against its SI one. A value the model refuses puts the rules back at rest. The dead-end pages (`404`,
+a refused path) lay the rules that name no unit under the sentence.
 
 ## How it is drawn
 
@@ -49,7 +49,8 @@ three imperial steps and a desktop about nine, with no script and no media query
 
 On load the two rules slide in from opposite sides and the hairline drops, once. After that the
 rules only move when the form does: a new value on the same rule slides it by exactly the distance
-between the two values, and a change of unit or of scale fades the new rule in. With reduced motion
+between the two values, and a change of unit or of scale fades the new rule in, as does a unit
+picked or put back to none. With reduced motion
 set, nothing moves.
 
 ## Sources

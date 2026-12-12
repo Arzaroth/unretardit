@@ -103,10 +103,9 @@ typefaces it does use are files of its own ([the look](#the-look)).
 
 ## The plain answer
 
-`curl` against an answer prints the number and nothing else. The address is already
-the whole question, so the terminal half of it is the whole answer: no page, no
-unit, no grouping, one line that a script can use as it comes. The unit is in the
-address, or it is the SI one.
+`curl` against an answer prints the number and nothing else: no page, no unit, no
+grouping, one line that a script can use as it comes. The address already says
+the unit, or it is the SI one.
 
 It is the same route answered two ways, not a second address. An `/api` or a
 `.txt` would be a second thing to share and to keep in step, and the roadmap rules
@@ -114,11 +113,12 @@ out an API other than the shareable URL.
 
 Who gets it is decided by `Accept` first and the client's name second. `Accept`
 alone cannot do it: `curl` sends `*/*`, and so do the link previews of chat
-programs, which need the page for its title. So a request that names `text/html`
-or `text/plain` gets what it names, and one that names neither gets plain text
-only when it comes from a known terminal client. The list of those is short on
-purpose (curl, Wget, HTTPie, xh, PowerShell); anything else can ask for
-`text/plain` by name. A wrong guess towards the page costs a reader one header. A
+programs, which need the page for its title. So a request that prefers `text/html`
+or `text/plain` gets what it prefers, and one that weighs them alike gets plain
+text only when it comes from a known terminal client. A wildcard counts for both
+types, so a library that lists `text/plain` beside `*/*` has not asked for it.
+The list of terminal clients is short on purpose (curl, Wget, HTTPie, xh,
+PowerShell); anything else can ask for `text/plain` by name. A wrong guess towards the page costs a reader one header. A
 wrong guess towards plain text would break a preview or a crawler, so the default
 is the page.
 
