@@ -50,6 +50,14 @@ rounds to six significant figures and trims the trailing zeros. Exact cases prin
 mile is `1609.344` m, and the input is never reformatted. `0` prints `0`, never `-0`. A value that is
 not finite is refused before it reaches the screen.
 
+`groupDigits` splits a printed answer into groups of three from the decimal point, leaving a run of
+four whole, so the page can space it the SI way without changing the characters.
+
+## The scale
+
+`src/lib/scale.ts` lays the value out on two rules, one per system, for the page to draw. It only
+ever converts forwards ([the rules](../features/the-rules.md)).
+
 ## The refusal
 
 The model has no path from metric back to imperial. Dividing by a metric output's size is a

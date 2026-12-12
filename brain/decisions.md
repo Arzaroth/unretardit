@@ -82,9 +82,9 @@ unit, which is a metric-to-metric step and not a reverse conversion.
 
 The answer changes as the value, the input unit or the output unit changes, and the
 same `answer` module runs on the server and in the browser. Two implementations
-would drift; one module cannot. The output selector needs JavaScript to appear,
-while a shared link with a non-default output still renders on the server, so the
-feature degrades instead of disappearing.
+would drift; one module cannot. The metric units are a row of links under the
+answer, each one the address of the same answer in that unit, so choosing a unit
+needs no JavaScript once there is an answer; the script only saves the page load.
 
 *Sources*: `src/lib/units.ts`, `src/lib/convert.ts`, `src/scripts/live.ts`,
 `brain/features/converter-page.md`.
@@ -95,9 +95,37 @@ The form posts to the same URL and the server renders the answer, with a small
 script improving it when JavaScript is available. So the conversion works in a
 browser with JavaScript off, in a text browser, and with `curl`, and the shareable
 result is a URL with no storage behind it. No framework, no analytics, no fonts
-from elsewhere, no cookie banner: a joke site that asks for nothing.
+from elsewhere, no cookie banner: a joke site that asks for nothing. The two
+typefaces it does use are files of its own ([the look](#the-look)).
 
 *Sources*: `CLAUDE.md`, `ROADMAP.md` M2, `brain/features/converter-page.md`.
+
+## The look
+
+The page is two rules and a hairline, not a form with a result under it. A
+converter's answer is usually a bare number; laying the imperial rule against the
+metric one shows where the number comes from, and the hairline with its single
+arrowhead says the direction without a word of copy. The rules are drawn by the
+same module on the server and in the browser, and every position in them is
+computed forwards, so the picture obeys the one-way rule as well
+([the rules](features/the-rules.md)).
+
+Two typefaces carry the two systems: IM Fell Double Pica for everything imperial,
+Sofia Sans Semi Condensed for everything metric and for the site's own voice. The
+Fell types were cut in England in the 1670s and are named after a size from before
+the point system; Sofia Sans descends from DIN, the lettering of a standards
+body. The earlier page was set in the system monospace and fetched no font at all.
+This one ships three font files (about 170 kB, OFL, from the `@fontsource` packages
+pinned in the lockfile) from its own origin, with `font-display: swap` and system
+fallbacks, so the page still reads before they arrive and nothing is requested from
+anyone else. That is the price of the two sides not looking alike, and it was
+judged worth paying.
+
+The rules keep their colours in both colour schemes. They are objects on a bench,
+and only the bench follows the scheme.
+
+*Sources*: `src/styles/site.css`, `src/layouts/Base.astro`, `src/lib/scale.ts`,
+`brain/features/the-rules.md`.
 
 ## Hosting
 

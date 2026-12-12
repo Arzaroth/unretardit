@@ -9,8 +9,8 @@ definitions, the code and the copy are new, and the idea is the original author'
 _Unretardit_ is the undo: the unit taken off. The name is the joke. The copy never applies the word
 to a person.
 
-Status: live at <https://retard.arzaroth.com>. The converter, the page, the metric output selector
-and the shareable answer URL are built. Next: a plain-text answer for `curl`, then more properties
+Status: live at <https://retard.arzaroth.com>. The converter, the page with its two rules, the
+metric output and the shareable answer URL are built. Next: a plain-text answer for `curl`, then more properties
 ([ROADMAP.md](ROADMAP.md)).
 
 ## Run it
@@ -36,6 +36,9 @@ scripts/coverage.sh --check   # the unit tests, with the 98% line floor
 ## Licence
 
 Dual-licensed: [MIT](LICENSE-MIT) or [WTFPL](LICENSE-WTFPL).
+
+The two typefaces are not ours. IM Fell Double Pica (Igino Marini) and Sofia Sans Semi Condensed
+(Lettersoup) are under the SIL Open Font License 1.1, and the site serves them from its own origin.
 
 ## Development
 

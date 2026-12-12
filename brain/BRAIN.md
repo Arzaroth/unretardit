@@ -11,8 +11,8 @@ out, never the other way. It is an Astro site with the conversion in a plain
 TypeScript module, the answer pages rendered on the server, and the home page
 prerendered as static HTML. Built: the project setup and its checks; the unit
 model, factors and temperature; the page, the form and the quick lookup; the
-metric output selector and the live answer; the shareable answer URL; and the
-browser suite.
+metric output and the live answer; the two rules drawn under the form; the
+shareable answer URL; and the browser suite.
 
 ## Topics
 
@@ -35,6 +35,8 @@ browser suite.
 | Can I get the answer in another metric unit? | [converter page](features/converter-page.md), [decisions](decisions.md#the-metric-output) |
 | Does the answer update without a Convert click? | [converter page](features/converter-page.md) |
 | Does it work without JavaScript? | [converter page](features/converter-page.md) |
+| What are the two rules under the form, and how are they drawn? | [the rules](features/the-rules.md) |
+| Why two typefaces, and where do the fonts come from? | [converter page](features/converter-page.md#the-look), [decisions](decisions.md#the-look) |
 | How is an answer shared, and how does the output unit travel? | [shareable result](features/shareable-result.md) |
 | What voice does the copy use? | [converter page](features/converter-page.md#the-voice) |
 | Why the name? | [decisions](decisions.md#the-name) |

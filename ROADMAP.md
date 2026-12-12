@@ -76,8 +76,8 @@ code. Each milestone ends with something usable.
       on an ordinary push. Live at `https://retard.arzaroth.com` since 2026-12-12;
       the move to `unretard.it` waits on the purchase
       ([hosting](brain/decisions.md#hosting), [TODO.md](TODO.md)).
-- [x] The avatar: `icon.svg` at the root, the snapped yardstick, uploaded as the
-      Forgejo repository avatar. GitHub's social preview has no API, so it is set by
+- [x] The avatar: `icon.svg` at the root, uploaded as the Forgejo repository
+      avatar (redrawn in M5 as the two rules and the hairline). GitHub's social preview has no API, so it is set by
       hand in the repository settings ([TODO.md](TODO.md)).
 
 ## M4 - The metric output (done)
@@ -91,6 +91,18 @@ code. Each milestone ends with something usable.
 - [x] The output unit joins the shared URL as an optional fourth segment,
       `/length/mi/1/km`, while the SI default keeps the shorter path
       ([shareable result](brain/features/shareable-result.md)).
+
+## M5 - The rules (done)
+
+- [x] The page redrawn around one picture: the imperial rule lying against the
+      metric one, a hairline across both at the value, the answer under it. It
+      replaces the monospace page of M2 ([the rules](brain/features/the-rules.md),
+      [the look](brain/decisions.md#the-look)).
+- [x] Two typefaces, one per system, served from the site's own origin. Still
+      nothing loaded from elsewhere.
+- [x] The metric units of an answer are links to that answer in each unit, so the
+      choice works with JavaScript off.
+- [x] The answer is spaced in groups of three, as the SI writes numbers.
 
 ## Later
 

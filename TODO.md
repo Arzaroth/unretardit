@@ -27,7 +27,8 @@ branch on the answer route, not a second implementation (M).
   the `marcdown-sites.token` variant expires 2026-12-16), and the first manual
   deploy created the `retard.arzaroth.com` route. Rotate it on the Cloudflare
   account and re-set the secret when the token is rotated (S).
-- **The social preview.** The icon is uploaded as the Forgejo repository avatar;
+- **The social preview.** The icon was redrawn with the page, so the Forgejo
+  repository avatar needs uploading again (S);
   GitHub's social preview has no API, so it is set by hand in the repository
   settings (S).
 - **Tipping.** The original site asked for a BTC tip. Nothing here asks for
