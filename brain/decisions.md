@@ -78,15 +78,19 @@ no fonts from elsewhere, no cookie banner: a joke site that asks for nothing.
 
 ## Hosting
 
-**Cloudflare Pages**, through wrangler with `CLOUDFLARE_API_TOKEN`, as
-marcdown.dev deploys, on the existing zone. The domain is open: `unretardit.com`
-and `unretardit.dev` are unregistered, `tononretard.com` is parked and cannot be
-taken, so the default is `unretardit.arzaroth.com`, which needs no purchase.
+**Cloudflare**, through wrangler (`npx wrangler deploy` serves `dist/` as static
+assets) with `CLOUDFLARE_API_TOKEN`, as marcdown.dev deploys, on the existing
+`arzaroth.com` zone. The domain is **`retard.arzaroth.com`** for now, chosen
+because it is the joke in one word and needs no purchase; `unretard.it` is the
+name to buy later, and the route in `wrangler.jsonc` and `site` in
+`astro.config.mjs` are the two places to change when it happens
+([TODO.md](../TODO.md)).
 
 The source of truth is Forgejo (`Arzaroth/unretardit`) with GitHub as the mirror,
 CI on GitHub-hosted runners, and the GitHub tool family's repo-local identity.
 
-*Sources*: `ROADMAP.md` M3, [TODO.md](../TODO.md).
+*Sources*: `wrangler.jsonc`, `.github/workflows/deploy.yml`, `astro.config.mjs`,
+[TODO.md](../TODO.md).
 
 ## Coverage
 

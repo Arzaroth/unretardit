@@ -21,9 +21,10 @@ code. Each milestone ends with something usable.
       (the source of truth is Forgejo, GitHub is a mirror), the 98% line
       coverage floor, shellcheck, the em dash check, the release check,
       worktree hooks.
-- [x] Hosting decided: Cloudflare Pages through wrangler with
-      `CLOUDFLARE_API_TOKEN`, as marcdown.dev deploys. The domain is open
-      ([TODO.md](TODO.md)).
+- [x] Hosting decided: Cloudflare, through wrangler with `CLOUDFLARE_API_TOKEN`
+      serving `dist/` as static assets, as marcdown.dev deploys, on the existing
+      `arzaroth.com` zone, at `retard.arzaroth.com`. `unretard.it` is the name to
+      buy later ([TODO.md](TODO.md)).
 
 ## M1 - The converter core
 
@@ -71,11 +72,15 @@ code. Each milestone ends with something usable.
       so an answer is a link rather than a screenshot. No storage, no cookie, no
       session: the query string is the whole state
       ([shareable result](brain/features/shareable-result.md)).
-- [ ] The deploy: the Cloudflare Pages project, wrangler's config with the
-      domain once it is chosen, the workflow that runs the gate then publishes
-      `dist/`, and the DNS.
-- [ ] The avatar and the social preview: `icon.svg` at the root once the design
-      is approved, uploaded as the Forgejo avatar and as GitHub's social preview.
+- [ ] The deploy: the Cloudflare worker and its route are in `wrangler.jsonc`, and
+      the workflow runs the gate then `wrangler deploy` on a `v*` tag or by hand,
+      so nothing publishes on an ordinary push. Left: `CLOUDFLARE_API_TOKEN` in the
+      GitHub repository, the zone's route created on the first deploy, and the move
+      to `unretard.it` when the name is bought
+      ([hosting](brain/decisions.md#hosting), [TODO.md](TODO.md)).
+- [x] The avatar: `icon.svg` at the root, the snapped yardstick, uploaded as the
+      Forgejo repository avatar. GitHub's social preview has no API, so it is set by
+      hand in the repository settings ([TODO.md](TODO.md)).
 
 ## Later
 

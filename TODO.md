@@ -30,12 +30,17 @@ are new.
 
 ## Open decisions
 
-- **The domain.** `unretardit.com` and `unretardit.dev` are unregistered as of
-  2026-12-12; `tononretard.com` is still registered, parked, with nothing served
-  from it, so it cannot be taken, only bought when it lapses. The default is
-  `unretardit.arzaroth.com` on the existing Cloudflare zone, which needs no
-  purchase, and a real domain is the option if the joke is worth the 12 EUR (S).
-- **The icon.** `icon.svg` at the root, shown as options on the review artifact
-  before it becomes the Forgejo avatar and GitHub's social preview (S).
+- **The domain, settled for now.** `retard.arzaroth.com`, on the existing
+  Cloudflare zone: it is the joke in one word and it costs nothing. `unretard.it`
+  is the name to buy when the site earns it; changing it means the `site` in
+  `astro.config.mjs` and the route in `wrangler.jsonc`, nothing else.
+- **The deploy secret.** The deploy workflow is triggered by a release tag or by
+  hand, so nothing publishes on an ordinary push. The GitHub repository still
+  needs `CLOUDFLARE_API_TOKEN` before the first tag: create the token on the
+  Cloudflare account, then `gh secret set CLOUDFLARE_API_TOKEN -R
+  Arzaroth/unretardit` (S).
+- **The social preview.** The icon is uploaded as the Forgejo repository avatar;
+  GitHub's social preview has no API, so it is set by hand in the repository
+  settings (S).
 - **Tipping.** The original site asked for a BTC tip. Nothing here asks for
   anything; if a line stays, it points at the project, not at a wallet (S).

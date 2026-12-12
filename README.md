@@ -15,7 +15,8 @@ keeping.
 renamed, and the copy never applies the word to a person.
 
 Status: the scaffold only. The site prints its version; the converter itself is
-the next milestone.
+the next milestone. The deploy target is `https://retard.arzaroth.com`, live once
+the first release is tagged.
 
 ## Run it
 
