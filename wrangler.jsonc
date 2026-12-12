@@ -2,8 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "unretardit",
   "account_id": "3e8421c480b98a5c63dc657cd52312ce",
-  "compatibility_date": "2026-12-12",
-  "assets": { "directory": "./dist" },
+  "compatibility_date": "2026-11-30",
   "routes": [{ "pattern": "retard.arzaroth.com", "custom_domain": true }],
   "workers_dev": false,
   "preview_urls": false

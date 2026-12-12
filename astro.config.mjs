@@ -1,6 +1,9 @@
 import { defineConfig } from 'astro/config';
+import cloudflare from '@astrojs/cloudflare';
 
 export default defineConfig({
-  output: 'static',
   site: 'https://retard.arzaroth.com',
+  output: 'server',
+  session: false,
+  adapter: cloudflare({ imageService: 'compile' }),
 });
