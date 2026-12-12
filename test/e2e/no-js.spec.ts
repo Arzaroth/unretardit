@@ -2,23 +2,28 @@ import { expect, test } from '@playwright/test';
 
 test.use({ javaScriptEnabled: false });
 
-test('the form converts with JavaScript off', async ({ page }) => {
+test('the form converts with JavaScript off, in the SI unit', async ({ page }) => {
   await page.goto('/');
 
+  await expect(page.getByRole('button', { name: 'Convert' })).toBeVisible();
+  await expect(page.getByLabel('Metric')).toBeHidden();
+
   await page.getByLabel('Value').fill('1');
-  await page.getByLabel('Unit').selectOption('gal');
+  await page.getByLabel('Imperial or US').selectOption('gal');
   await page.getByRole('button', { name: 'Convert' }).click();
 
   await expect(page).toHaveURL('/volume/gal/1');
   await expect(page.locator('.answer .to')).toContainText('3.785411784');
-  await expect(page.locator('.answer .to')).toContainText('L');
+  await expect(page.locator('.answer .to .unit')).toHaveText('L');
 });
 
-test('an answer link works with JavaScript off', async ({ page }) => {
-  await page.goto('/length/ft/6');
+test('a shared answer keeps its metric unit with JavaScript off', async ({ page }) => {
+  await page.goto('/length/mi/1/km');
 
-  await expect(page.locator('.answer .to')).toContainText('1.8288');
-  await expect(page.locator('.answer .from')).toHaveText('6 ft');
+  await expect(page.locator('.answer .from')).toHaveText('1 mi');
+  await expect(page.locator('.answer .to')).toContainText('1.609344');
+  await expect(page.locator('.answer .to .unit')).toHaveText('km');
+  await expect(page.locator('[data-share-link]')).toHaveAttribute('href', '/length/mi/1/km');
 });
 
 test('the refusal and the table are in the document, not in a script', async ({ page }) => {

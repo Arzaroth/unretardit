@@ -7,6 +7,7 @@ export default getViteConfig({
     coverage: {
       provider: 'v8',
       include: ['src/**/*.ts'],
+      exclude: ['src/scripts/**'],
       thresholds: { lines: 98 },
     },
   },

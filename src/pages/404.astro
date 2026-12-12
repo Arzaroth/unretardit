@@ -2,8 +2,8 @@
 export const prerender = true;
 
 import Base from '../layouts/Base.astro';
-import NotFound from '../components/NotFound.astro';
 ---
 <Base title="Nothing here">
-  <NotFound message="Nothing here." />
+  <p class="note">Nothing here.</p>
+  <p><a href="/">Back to the converter.</a></p>
 </Base>

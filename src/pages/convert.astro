@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import ConverterForm from '../components/ConverterForm.astro';
+import Converter from '../components/Converter.astro';
 import LookupList from '../components/LookupList.astro';
 import { answer, ConversionError } from '../lib/convert';
 import { canonicalPath } from '../lib/url';
@@ -8,6 +8,7 @@ import { canonicalPath } from '../lib/url';
 const url = new URL(Astro.request.url);
 const raw = url.searchParams.get('value') ?? '';
 const unitId = url.searchParams.get('unit') ?? '';
+const outputId = url.searchParams.get('to') ?? undefined;
 
 if (unitId === '') {
   return Astro.redirect('/', 302);
@@ -15,8 +16,8 @@ if (unitId === '') {
 
 let failure = '';
 try {
-  const result = answer(unitId, raw);
-  return Astro.redirect(canonicalPath(result.unit, result.input), 302);
+  const result = answer(unitId, raw, outputId);
+  return Astro.redirect(canonicalPath(result.unit, result.input, result.output.id), 302);
 } catch (error) {
   if (!(error instanceof ConversionError)) {
     throw error;
@@ -28,7 +29,7 @@ Astro.response.status = 400;
 ---
 <Base title="Not converted">
   <p class="note">{failure}</p>
-  <ConverterForm value={raw} unit={unitId} />
+  <Converter value={raw} unit={unitId} output={outputId} />
   <LookupList />
   <p><a href="/">Start again.</a></p>
 </Base>

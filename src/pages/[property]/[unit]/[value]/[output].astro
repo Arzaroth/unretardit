@@ -1,0 +1,6 @@
+---
+import ConversionPage from '../../../../components/ConversionPage.astro';
+
+const { property, unit, value, output } = Astro.params;
+---
+<ConversionPage {property} {unit} {value} {output} />

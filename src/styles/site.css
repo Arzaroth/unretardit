@@ -25,6 +25,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
 }
@@ -132,12 +136,14 @@ select {
   width: 9ch;
 }
 
-.field.unit {
-  flex: 1 1 14rem;
+.field.unit,
+.field.output {
+  flex: 1 1 10rem;
   min-width: 0;
 }
 
-.field.unit select {
+.field.unit select,
+.field.output select {
   width: 100%;
 }
 

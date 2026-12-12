@@ -11,6 +11,15 @@ with no dated section here.
 
 ## [Unreleased]
 
+### Added
+
+- The metric output: a second selector picks the metric unit (m or km, L or mL,
+  °C or K, and so on), and the answer follows the choice.
+- The answer updates as you type, with no Convert click. The address bar and the
+  share link follow the form, and a Copy link button copies the shared address.
+- The output unit is part of the shared URL as an optional fourth segment, such as
+  `/length/mi/1/km`. The SI unit keeps the shorter path.
+
 ## [0.1.0] - 2026-12-12
 
 ### Added

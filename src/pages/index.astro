@@ -2,28 +2,27 @@
 export const prerender = true;
 
 import Base from '../layouts/Base.astro';
-import ConverterForm from '../components/ConverterForm.astro';
+import Converter from '../components/Converter.astro';
 import LookupList from '../components/LookupList.astro';
 
 const canonical = Astro.site ? new URL('/', Astro.site).href : undefined;
 ---
 <Base {canonical}>
-  <ConverterForm />
+  <Converter />
   <LookupList />
   <section class="prose">
     <h2 id="about">What this is</h2>
     <p>
-      This site converts imperial and US customary units to metric. It does not convert back. That is
-      not an oversight.
+      This site turns imperial and US customary units into metric. It does not go the other way.
+      That is not an oversight.
     </p>
     <p>
-      A mile is 1609.344 metres, exactly, by agreement since 1959. The factors here come from the
-      published definitions, so the answer is the one a standards body would give you, without the
-      unit you had to look up.
+      A mile is 1609.344 metres, exactly, since the 1959 agreement. Every factor comes from a
+      published definition, so the answer is the one a standards body would give.
     </p>
     <p>
-      The idea is <a href="https://tononretard.com">tononretard.com</a>'s, which is where this
-      started. Nothing in this version is theirs.
+      The idea comes from <a href="https://tononretard.com">tononretard.com</a>. Nothing in this
+      version is theirs.
     </p>
   </section>
 </Base>
