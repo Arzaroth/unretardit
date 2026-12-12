@@ -20,6 +20,8 @@ with no dated section here.
 - The answer is spaced the SI way, in groups of three with no comma. A copied
   answer is still the plain number.
 - The dead-end pages lay the same rules under their sentence.
+- The value field takes the focus on the empty home page, so a visitor can type
+  straight away.
 
 ### Changed
 
