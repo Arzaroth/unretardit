@@ -20,8 +20,7 @@ install: a release is the tag, the changelog, the build and the deploy.
 
 ## 1. Pre-flight
 
-- On `master`, working tree clean, level with `origin/master` (Forgejo, the source of
-  truth). Stash unrelated dirty files and restore them afterwards.
+- Use a clean release branch from GitHub `origin/master`. Leave unrelated work alone.
 - Anything still on a feature branch is not in this release: finish it first (the
   **feature-treatment** skill) or leave it out on purpose.
 - Last version: `git describe --tags --abbrev=0` (tags are `vX.Y.Z`; before the first
@@ -43,7 +42,7 @@ install: a release is the tag, the changelog, the build and the deploy.
 - **ROADMAP.md**: the milestone the release closes is ticked.
 - The toolchain: `.mise.toml` and `package.json` `engines` carry the same Node floor.
 - No em dash anywhere in the shipped copy or docs: `tools/no_em_dash.sh`.
-- Commit the sweep as `[master] docs(release): ...`.
+- Commit the sweep as `[<branch>] docs(release): ...`.
 
 ## 3. Cut it
 
@@ -51,16 +50,16 @@ install: a release is the tag, the changelog, the build and the deploy.
 node -e 'const f="package.json";const p=JSON.parse(require("node:fs").readFileSync(f,"utf8"));p.version="<x.y.z>";require("node:fs").writeFileSync(f,JSON.stringify(p,null,2)+"\n")'
 # move [Unreleased] into "## [x.y.z] - <UTC date>", keep an empty [Unreleased] above it
 mise run check                     # the gate, including the release check
-git add -A && git commit -m "[master] chore(release): <x.y.z>"
-git tag -a "v<x.y.z>" -m "unretardit <x.y.z>"
-git push origin master && git push origin "v<x.y.z>"
+git add -A && git commit -m "[<branch>] chore(release): <x.y.z>"
 ```
 
-The gate must be green before the commit; a failing check_release means the changelog
-and `package.json` disagree, so fix that rather than the version. The GitHub mirror
-syncs on commit; confirm the tag reached GitHub
-(`gh api repos/Arzaroth/unretardit/git/refs/tags/v<x.y.z>`) before watching for the
-release.
+Use babysit-pr to merge the release PR on GitHub. Fetch master and check
+the merged version and changelog. Tag that exact commit when authorized.
+
+```bash
+git tag -a "v<x.y.z>" "${integrated_sha:?}" -m "unretardit <x.y.z>"
+git push origin "v<x.y.z>"
+```
 
 ## 4. The release and the deploy
 
@@ -89,6 +88,6 @@ mismatch means the deploy ran from a different commit.
 
 ## Done when
 
-The tag is pushed on Forgejo and reached GitHub, the GitHub release has its notes,
+The tag is on GitHub, the GitHub release has its notes,
 the live page prints the version, and `CHANGELOG.md` has a dated section for it.
 Report the version and the release URL.

@@ -107,36 +107,20 @@ done
 rm -rf "${w:?}"
 ```
 
-## 6. Push and let CI run
+## 6. Open a PR on GitHub
 
-`origin` is Forgejo, the source of truth; the GitHub mirror syncs on commit, and CI
-runs there. CodeRabbit's slot is shared: one review per hour on this repository, so
-check the ledger in `~/.claude/coderabbit/Arzaroth-unretardit.json` and the other
-sessions before pushing to a non-draft PR or triggering a review.
+Use the shared babysit-pr skill. Coordinate the review slot, push only the
+topic branch to GitHub origin and open a ready PR against master.
 
-```bash
-git push --force-with-lease origin <branch>    # the rebase rewrote it
-gh pr create -R Arzaroth/unretardit --head <branch> ... || gh pr edit ...
-gh pr checks --watch -R Arzaroth/unretardit
-```
+## 7. Merge
 
-CI runs types, the coverage floor, the build, shellcheck, the em dash check and the
-release check on ubuntu-latest. It must be green.
-
-## 7. Merge (keep the layers)
-
-Fast-forward `master` onto the branch rather than squashing, so the layers survive:
-
-```bash
-cd ~/repos/unretardit
-git switch master && git pull --ff-only
-git merge --ff-only <branch>
-git push origin master                          # the mirror carries it; GitHub marks the PR merged
-```
+Verify the current head, checks, reviews and approvals, then merge through
+GitHub with the layered commits intact. Verify the resulting master.
+Forgejo pulls a read-only copy every eight hours.
 
 ## 8. Release
 
-When the branch closes a roadmap milestone, run the **release** skill: minor for a
+When release is authorized and the branch closes a roadmap milestone, run the **release** skill: minor for a
 user-facing feature, patch for a fix-only change. Otherwise leave the changes in
 `[Unreleased]`.
 
